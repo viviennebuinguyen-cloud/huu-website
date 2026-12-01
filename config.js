@@ -14,5 +14,5 @@ window.HUU_CONFIG = {
 
   // true = Hiện công tắc nhỏ "Mở khóa tạm để test" khi chưa phải Thứ Sáu (dùng để kiểm tra trước khi ra mắt)
   // Khi chính thức ra mắt cho khách, đổi thành false để ẩn công tắc này đi.
-  SHOW_OWNER_TEST_TOGGLE: true,
+  SHOW_OWNER_TEST_TOGGLE: false,
 };
