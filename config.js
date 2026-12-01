@@ -4,7 +4,7 @@
  */
 window.HUU_CONFIG = {
   // Dán đường link Web App của Google Apps Script vào giữa hai dấu nháy kép dưới đây:
-  GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwOM39NE67bnTI2nViMrqoEaCiWBCGM-NT2DlivR3C6QzP_ibldunNnZgSSOIDEzzc4Zw/execs",
+  GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwOM39NE67bnTI2nViMrqoEaCiWBCGM-NT2DlivR3C6QzP_ibldunNnZgSSOIDEzzc4Zw/exec",
 
   // true = Chỉ mở gửi đơn vào Thứ Sáu trong khung giờ 18:00 - 23:59 (theo giờ Việt Nam GMT+7)
   // false = Mở gửi đơn mọi lúc
