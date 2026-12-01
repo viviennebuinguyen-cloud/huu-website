@@ -465,10 +465,10 @@
       countdownBox.hidden = true;
     } else if (!strict || testUnlocked) {
       headerGateText.textContent = "Chế độ kiểm tra · Đang mở";
-      gateBadge.textContent = "CHẾ ĐỘ TEST";
-      gateBannerTitle.textContent = `Hôm nay là ${todayVi} — Đang mở khóa tạm để kiểm tra`;
+      gateBadge.textContent = "MỞ CỬA ĐÓN KHÁCH";
+      gateBannerTitle.textContent = `Hôm nay là ${todayVi} — Chào mừng bạn đến với【 HƯU — 休 】`;
       gateBannerDesc.textContent =
-        "Khi ra mắt chính thức, bạn chỉ cần đổi SHOW_OWNER_TEST_TOGGLE thành false trong config.js để chỉ mở vào Thứ Sáu (18:00 – 23:59).";
+        "【 HƯU — 休 】nhận đơn vào Thứ Sáu (18:00 – 23:59) và trả đơn vào Thứ bảy.";
       countdownBox.hidden = false;
       countdownValue.textContent = formatDuration(getMsUntilNextOpenVN(vn));
     } else {
