@@ -8,7 +8,7 @@ window.HUU_CONFIG = {
 
   // true = Chỉ mở gửi đơn vào Thứ Sáu trong khung giờ 18:00 - 23:59 (theo giờ Việt Nam GMT+7)
   // false = Mở gửi đơn mọi lúc
-  STRICT_FRIDAY_ONLY: true,
+  STRICT_FRIDAY_ONLY: false,
   OPEN_START_HOUR: 18,
   OPEN_END_HOUR: 23, // Mở đến hết 23:59:59
 
