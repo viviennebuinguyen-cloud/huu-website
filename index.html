@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【 HƯU — 休 】 · Vé Thông Hành Giấc Mơ</title>
+  <meta
+    name="description"
+    content="Giữa một thực tại quá đỗi ồn ào và những rạn vỡ ẩn sâu trong tâm trí, Hưu khao khát trở thành một chốn trú ẩn giữa ranh giới thực và mộng."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=7" />
+</head>
+<body class="is-threshold-locked">
+  <!-- Nhạc nền tự động phát ngẫu nhiên trong danh sách -->
+  <audio id="bgMusic" preload="auto"></audio>
+
+  <!-- Màn chào 1 chạm mở cửa cõi Hưu & mở khóa âm thanh tức thì -->
+  <div class="dream-threshold" id="dreamThreshold" role="dialog" aria-modal="true" aria-labelledby="thresholdTitle">
+    <div class="threshold-backdrop" aria-hidden="true"></div>
+    <div class="threshold-card">
+      <p class="threshold-kicker">Trạm dừng chân giữa thực và mộng</p>
+      <h2 class="threshold-title" id="thresholdTitle">
+        【 <span class="script-accent">Hưu</span> — 休 】
+      </h2>
+      <div class="threshold-photo-box">
+        <img src="assets/scenes/hero-sailboat.jpg" alt="Thuyền buồm dưới trời sao — Hưu" />
+      </div>
+      <p class="threshold-quote">
+        “Khép lại cánh cửa của hiện thực,<br />
+        chạm nhẹ để bước vào giấc mộng đêm nay…”
+      </p>
+      <button type="button" class="btn btn-gold btn-lg threshold-btn" id="enterHuuBtn">
+        Bước vào cõi Hưu
+      </button>
+    </div>
+  </div>
+
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+  <div class="poetic-starfield" aria-hidden="true"></div>
+
+  <!-- Thanh điều hướng -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="Hưu - Trang chủ">
+        <span class="brand-script">Hưu</span>
+        <span class="brand-sep">—</span>
+        <span class="brand-kanji">休</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#triet-ly">Triết lý</a>
+        <a href="#phan-loai">Phân loại phòng</a>
+        <a href="#quy-trinh">Quy trình</a>
+        <a href="#cac-cara">Các Cara</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="gate-pill" id="headerGatePill" title="Lịch mở cổng theo giờ Việt Nam (GMT+7)">
+          <span class="gate-dot" aria-hidden="true"></span>
+          <span id="headerGateText">Đang kiểm tra lịch…</span>
+        </div>
+        <a href="#ve-thong-hanh" class="btn btn-gold btn-sm">Nhận Vé</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/scenes/hero-sailboat.jpg" alt="" class="hero-bg-img" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="eyebrow">Trạm dừng chân giữa ranh giới thực và mộng</p>
+        <h1 class="hero-title">
+          <span class="hero-brand-line">【 <span class="script-accent">Hưu</span> — 休 】</span>
+          <span class="hero-question">“Đêm nay, người muốn đi vào giấc mộng nào?”</span>
+        </h1>
+        <p class="hero-lead">
+          Giữa một thực tại quá đỗi ồn ào và những rạn vỡ ẩn sâu trong tâm trí,
+          【 HƯU — 休 】 khao khát trở thành một chốn trú ẩn nơi bạn tự tay dệt nên thế giới giấc mơ của riêng mình.
+          Chúng tôi không tô vẽ thêm — chúng tôi chỉ là những người đồng hành cùng bạn đi qua những giấc mơ dài.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#ve-thong-hanh" class="btn btn-gold btn-lg">Viết Vé Thông Hành Giấc Mơ</a>
+          <a href="#phan-loai" class="btn btn-ghost btn-lg">Khám phá các cõi phòng</a>
+        </div>
+
+        <div class="hero-schedule-note">
+          <span>Thứ Sáu (18:00 – 23:59): Mở nhận đăng ký Vé</span>
+          <span class="dot-sep">•</span>
+          <span>Thứ Bảy: Trả đơn &amp; gặp gỡ trong mộng cảnh</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TRIẾT LÝ & TỪ ĐIỂN CỦA HƯU -->
+    <section class="section" id="triet-ly">
+      <div class="container">
+        <div class="intro-split">
+          <div class="intro-artwork-frame">
+            <img
+              src="assets/scenes/hero-garden.jpg"
+              alt="Khu vườn nắng chiều của Hưu — 休"
+              class="intro-artwork zoomable-img"
+              data-caption="【 HƯU — 休 】 · Chốn trú ẩn giữa ranh giới thực và mộng"
+            />
+            <span class="artwork-hint">Chạm để phóng to</span>
+          </div>
+
+          <div class="intro-glossary">
+            <p class="section-kicker">Ngôn ngữ đón tiếp tại Hưu</p>
+            <h2 class="section-title">Những tên gọi ở cõi mộng</h2>
+            <p class="section-subtitle">
+              Để mọi trải nghiệm đều trọn vẹn và mang đậm dấu ấn cá nhân, Hưu xin phép gọi tên hành trình này bằng ba khái niệm riêng:
+            </p>
+
+            <div class="glossary-cards">
+              <article class="glossary-card">
+                <div class="glossary-label">01 · Vị khách</div>
+                <h3>Anam <span class="sub-meaning">(Linh hồn)</span></h3>
+                <p>
+                  Trong tiếng Celtic, “Anam” nghĩa là linh hồn — tên gọi dành cho những vị khách đến cùng thế giới bên trong chân thật nhất của mình để tìm kiếm một giấc mơ.
+                </p>
+              </article>
+
+              <article class="glossary-card">
+                <div class="glossary-label">02 · Người đồng hành</div>
+                <h3>Cara <span class="sub-meaning">(Tri kỷ)</span></h3>
+                <p>
+                  Từ cụm từ “Anam Cara”, “Cara” nghĩa là tri kỷ — danh xưng dành cho những người đồng hành tại Hưu, những người sẽ nắm tay bạn bước vào cõi mộng.
+                </p>
+              </article>
+
+              <article class="glossary-card">
+                <div class="glossary-label">03 · Giấy thông hành</div>
+                <h3>Vé thông hành giấc mơ</h3>
+                <p>
+                  Tấm vé mang tên riêng của bạn. Điểm bắt đầu và kết thúc trên vé để trống, khoảng trống phía trong là vô tận để bạn gửi gắm và phác họa thế giới giấc mơ trước khi chìm vào giấc ngủ.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PHÂN LOẠI PHÒNG & HÌNH THỨC TIẾP CHUYỆN -->
+    <section class="section section-alt" id="phan-loai">
+      <div class="container">
+        <div class="section-header-center">
+          <p class="section-kicker">II · Phân loại phòng</p>
+          <h2 class="section-title">Ba cõi mộng với ba sắc thái khác biệt</h2>
+          <p class="section-subtitle">
+            Bạn có thể chọn trực tiếp không gian phù hợp với tâm thế của mình đêm nay để đưa thẳng vào Vé thông hành.
+          </p>
+        </div>
+
+        <div class="rooms-grid" id="roomsGrid"></div>
+
+        <div class="sub-section-divider">
+          <p class="section-kicker">Hình thức tiếp chuyện</p>
+          <h3 class="sub-section-title">Chọn nhịp điệu giao cảm của cuộc gặp gỡ</h3>
+        </div>
+
+        <div class="modes-grid" id="modesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. QUY TRÌNH ĐÓN TIẾP & THƯ VIỆN MỘNG CẢNH -->
+    <section class="section" id="quy-trinh">
+      <div class="container">
+        <div class="rules-layout">
+          <div class="rules-poster-wrap">
+            <img
+              src="assets/scenes/huu-quy-dinh.jpg"
+              alt="Hưu - 休 Quy Định"
+              class="rules-poster zoomable-img"
+              data-caption="Hưu — 休 · Quy Định Đón Tiếp"
+            />
+          </div>
+
+          <div class="rules-content">
+            <p class="section-kicker">I · Quy trình đón tiếp</p>
+            <h2 class="section-title">Bốn bước khép cửa hiện thực</h2>
+
+            <ol class="steps-timeline">
+              <li>
+                <span class="step-num">01</span>
+                <div>
+                  <h4>Nhận vé thông hành giấc mơ</h4>
+                  <p>
+                    Mỗi Anam nhận một tấm vé mang tên mình. Chọn <strong>Phòng mơ</strong> (Tỉnh Thức hoặc Vô Định Hướng) bạn được tự do phác họa mọi bối cảnh; chọn <strong>Phòng Thường</strong> bạn không cần điền thông tin bối cảnh lên vé.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">02</span>
+                <div>
+                  <h4>Kết nối với Cara</h4>
+                  <p>
+                    Bạn có thể yêu cầu vị Cara cụ thể (tùy theo duyên phận và ý muốn của Cara), hoặc để <strong>bánh xe số phận</strong> tự tay ghép đôi vị Cara có sự gắn kết với bạn.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">03</span>
+                <div>
+                  <h4>Chọn hình thức tiếp chuyện</h4>
+                  <p>
+                    Lựa chọn giữa <strong>Phòng Chuyện</strong> (chữa lành, thấu hiểu) hoặc <strong>Phòng TXTM (Không H)</strong> — vui lòng vạch rõ giới hạn để đôi bên có chuyến đi trọn vẹn.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">04</span>
+                <div>
+                  <h4>Thời gian nhận &amp; trả đơn (Chỉ Thứ 6 &amp; Thứ 7)</h4>
+                  <p>
+                    <strong>Thứ Sáu (18:00 – 23:59):</strong> Mở nhận đăng ký Vé thông hành giấc mơ.<br />
+                    <strong>Thứ Bảy:</strong> Trả đơn và bắt đầu những cuộc gặp gỡ trong mộng cảnh.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Dải ảnh mộng cảnh -->
+        <div class="gallery-strip-wrap">
+          <div class="gallery-strip-head">
+            <span>Những khung cảnh gợi mở cõi mơ</span>
+            <small>Nhấn vào từng khung hình để phóng to</small>
+          </div>
+          <div class="gallery-strip" id="galleryStrip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DANH SÁCH CÁC CARA -->
+    <section class="section section-alt" id="cac-cara">
+      <div class="container">
+        <div class="section-header-center">
+          <p class="section-kicker">Những người đồng hành</p>
+          <h2 class="section-title">Các Cara của 【 HƯU — 休 】</h2>
+          <p class="section-subtitle">
+            Mỗi Cara mang một sắc thái và câu chuyện riêng. Chạm vào thẻ để ngắm trọn vẹn lời nhắn trên từng tấm ảnh, hoặc chọn ngay làm người đồng hành trên vé của bạn.
+          </p>
+        </div>
+
+        <div class="caras-grid" id="carasGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. FORM VÉ THÔNG HÀNH GIẤC MƠ -->
+    <section class="section ticket-section" id="ve-thong-hanh">
+      <div class="container">
+        <div class="section-header-center">
+          <p class="section-kicker">Điền vé thông hành</p>
+          <h2 class="section-title">Gửi gắm giấc mơ của Anam</h2>
+          <p class="section-subtitle">
+            Cổng tiếp nhận mở vào <strong>Thứ Sáu hằng tuần (18:00 – 23:59</strong> theo giờ Việt Nam) và Hưu sẽ trả đơn vào <strong>Thứ Bảy</strong> qua link Facebook bạn để lại.
+          </p>
+        </div>
+
+        <!-- Banner trạng thái ngày Thứ Sáu -->
+        <div class="gate-banner" id="gateBanner" role="status" aria-live="polite">
+          <div class="gate-banner-main">
+            <span class="gate-badge" id="gateBadge">Đang kiểm tra…</span>
+            <div class="gate-banner-copy">
+              <strong id="gateBannerTitle">Đang kiểm tra lịch mở cổng…</strong>
+              <p id="gateBannerDesc"></p>
+            </div>
+          </div>
+          <div class="gate-banner-tools">
+            <div class="countdown-box" id="countdownBox" hidden>
+              <span class="countdown-label">Thời gian tới giờ mở cổng (18:00 Thứ Sáu · GMT+7)</span>
+              <span class="countdown-value" id="countdownValue">--</span>
+            </div>
+            <label class="test-toggle" id="ownerTestToggleWrap" hidden>
+              <input type="checkbox" id="ownerTestToggle" />
+              <span>Chế độ kiểm tra (Mở khóa tạm để test)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="ticket-workspace">
+          <!-- Cột trái: Biểu mẫu -->
+          <form class="ticket-form" id="ticketForm" novalidate>
+            <!-- Mục 1: Anam & Khung giờ -->
+            <fieldset class="form-group-block">
+              <legend>I. Danh tính &amp; Khung giờ của Anam</legend>
+              <div class="fields-row">
+                <div class="field">
+                  <label for="anamName">Tên hoặc biệt danh của bạn <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="anamName"
+                    name="anamName"
+                    placeholder="Ví dụ: Miên, Hạ Vũ, hoặc tên bạn muốn được gọi…"
+                    required
+                  />
+                  <span class="field-error" id="err-anamName"></span>
+                </div>
+
+                <div class="field">
+                  <label for="facebookLink">Link Facebook để Hưu trả đơn <span class="req">*</span></label>
+                  <input
+                    type="url"
+                    id="facebookLink"
+                    name="facebookLink"
+                    placeholder="https://www.facebook.com/ten.cua.ban"
+                    required
+                  />
+                  <span class="field-hint">Hưu sẽ nhắn tin trả đơn cho bạn vào Thứ Bảy qua link này.</span>
+                  <span class="field-error" id="err-facebookLink"></span>
+                </div>
+              </div>
+
+              <div class="fields-row time-fields-row">
+                <div class="field">
+                  <label for="startTime">Điểm bắt đầu (Giờ vào phòng) <span class="req">*</span></label>
+                  <input
+                    type="time"
+                    id="startTime"
+                    name="startTime"
+                    required
+                  />
+                  <span class="field-hint">Tự do chọn khung giờ bạn muốn bước vào giấc mơ.</span>
+                  <span class="field-error" id="err-startTime"></span>
+                </div>
+
+                <div class="field">
+                  <label for="endTime">Điểm kết thúc (Giờ rời phòng) <span class="req">*</span></label>
+                  <input
+                    type="time"
+                    id="endTime"
+                    name="endTime"
+                    required
+                  />
+                  <div class="quick-duration-row" aria-label="Chọn nhanh thời lượng">
+                    <span>Chọn nhanh:</span>
+                    <button type="button" class="duration-chip" data-minutes="30">+30 phút</button>
+                    <button type="button" class="duration-chip" data-minutes="60">+1 tiếng</button>
+                    <button type="button" class="duration-chip" data-minutes="90">+1g30</button>
+                    <button type="button" class="duration-chip" data-minutes="120">+2 tiếng</button>
+                  </div>
+                  <span class="field-error" id="err-endTime"></span>
+                </div>
+              </div>
+
+              <div class="time-duration-status" id="timeDurationStatus">
+                Lưu ý: Mỗi phòng kéo dài <strong>tối đa 2 tiếng</strong> (hỗ trợ khung giờ qua nửa đêm, ví dụ 23:00 → 01:00).
+              </div>
+            </fieldset>
+
+            <!-- Mục 2: Phân khúc phòng -->
+            <fieldset class="form-group-block">
+              <legend>II. Chọn cõi phòng đêm nay <span class="req">*</span></legend>
+              <div class="choice-pills" id="roomRadioGroup">
+                <label class="choice-pill">
+                  <input type="radio" name="roomType" value="Phòng Thường" />
+                  <span class="choice-pill-body">
+                    <strong>Phòng Thường</strong>
+                    <small>Bên ngoài giấc mơ · Không kịch bản</small>
+                  </span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="roomType" value="Phòng Tỉnh Thức" checked />
+                  <span class="choice-pill-body">
+                    <strong>Phòng Tỉnh Thức</strong>
+                    <small>Anam sáng tạo · Cara nhập mộng</small>
+                  </span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="roomType" value="Phòng Vô Định Hướng" />
+                  <span class="choice-pill-body">
+                    <strong>Phòng Vô Định Hướng</strong>
+                    <small>Phi tuyến tính · Ký ức êm đềm</small>
+                  </span>
+                </label>
+              </div>
+
+              <!-- Nhánh Tỉnh Thức 1 & 2 -->
+              <div class="conditional-box" id="awakeSubWrap">
+                <p class="conditional-title">Hình thức đồng hành trong Phòng Tỉnh Thức <span class="req">*</span></p>
+                <div class="sub-choice-grid">
+                  <label class="sub-choice-card">
+                    <input type="radio" name="awakeMode" value="Tỉnh Thức 1 — Cùng nhau dệt mộng" checked />
+                    <div>
+                      <strong>Tỉnh Thức 1 — Cùng nhau dệt mộng</strong>
+                      <p>Phác họa bối cảnh và trao đổi trước với Cara về hướng phát triển câu chuyện.</p>
+                    </div>
+                  </label>
+                  <label class="sub-choice-card">
+                    <input type="radio" name="awakeMode" value="Tỉnh Thức 2 — Để mộng cảnh tự dẫn lối" />
+                    <div>
+                      <strong>Tỉnh Thức 2 — Để mộng cảnh tự dẫn lối</strong>
+                      <p>Chỉ phác họa bối cảnh ban đầu, mọi tình tiết phát triển tự nhiên khi gặp gỡ.</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Thông báo khi chọn Phòng Thường -->
+              <div class="info-note" id="normalRoomNote" hidden>
+                Với <strong>Phòng Thường</strong>, khoảng trống bối cảnh trên vé được để trống — bạn không cần nghĩ kịch bản hay điền gì thêm. Chỉ cần thả lỏng và bước vào cùng Cara.
+              </div>
+
+              <!-- Khoảng trống trên vé (ẩn khi chọn Phòng Thường) -->
+              <div class="field" id="dreamContextWrap">
+                <label for="dreamContext">
+                  Khoảng trống trên vé — Phác họa bối cảnh giấc mơ <span class="req">*</span>
+                </label>
+                <textarea
+                  id="dreamContext"
+                  name="dreamContext"
+                  rows="5"
+                  placeholder="Hãy miêu tả bối cảnh, thời gian, không gian, nhân vật bạn muốn hóa thân hoặc những rung cảm bạn đang tìm kiếm…"
+                ></textarea>
+                <span class="field-hint" id="dreamContextHint">
+                  Khoảng trống trên vé là vô tận — bạn viết càng rõ sắc thái, Cara càng dễ chạm đúng thế giới của bạn.
+                </span>
+                <span class="field-error" id="err-dreamContext"></span>
+              </div>
+            </fieldset>
+
+            <!-- Mục 3: Hình thức tiếp chuyện & Giới hạn -->
+            <fieldset class="form-group-block">
+              <legend>III. Hình thức tiếp chuyện &amp; Giới hạn <span class="req">*</span></legend>
+              <div class="choice-pills choice-pills-2">
+                <label class="choice-pill">
+                  <input type="radio" name="conversationMode" value="Phòng Chuyện" checked />
+                  <span class="choice-pill-body">
+                    <strong>Phòng Chuyện</strong>
+                    <small>Chữa lành · Thấu hiểu · Giao cảm tâm hồn</small>
+                  </span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="conversationMode" value="Phòng TXTM (Không H)" />
+                  <span class="choice-pill-body">
+                    <strong>Phòng TXTM (Không H)</strong>
+                    <small>Nới lỏng rào cản · Giao thoa xúc cảm</small>
+                  </span>
+                </label>
+              </div>
+
+              <div class="field" style="margin-top: 1rem;">
+                <label for="boundaries">
+                  Vạch rõ giới hạn của bạn <span class="req" id="boundariesReqMark" hidden>*</span>
+                </label>
+                <textarea
+                  id="boundaries"
+                  name="boundaries"
+                  rows="3"
+                  placeholder="Ví dụ: những điều bạn muốn tránh, chủ đề không nhắc tới, hoặc giới hạn tiếp xúc để chuyến đi trọn vẹn…"
+                ></textarea>
+                <span class="field-hint" id="boundariesHint">
+                  Không bắt buộc với Phòng Chuyện, nhưng bạn vẫn có thể ghi chú điều cần tránh nếu muốn.
+                </span>
+                <span class="field-error" id="err-boundaries"></span>
+              </div>
+            </fieldset>
+
+            <!-- Mục 4: Ngôn ngữ & Cường độ HĐA -->
+            <fieldset class="form-group-block">
+              <legend>IV. Ngôn ngữ &amp; Cường độ sử dụng HĐA <span class="req">*</span></legend>
+
+              <div class="field">
+                <label>Ngôn ngữ muốn dùng <span class="req">*</span></label>
+                <div class="choice-pills">
+                  <label class="choice-pill">
+                    <input type="radio" name="language" value="Tiếng Việt" checked />
+                    <span class="choice-pill-body">
+                      <strong>Tiếng Việt</strong>
+                      <small>Giao tiếp bằng tiếng Việt</small>
+                    </span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="language" value="Tiếng Anh" />
+                    <span class="choice-pill-body">
+                      <strong>Tiếng Anh</strong>
+                      <small>English conversation</small>
+                    </span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="language" value="Tiếng Trung" />
+                    <span class="choice-pill-body">
+                      <strong>Tiếng Trung</strong>
+                      <small>中文交流</small>
+                    </span>
+                  </label>
+                </div>
+                <span class="field-hint">
+                  Lưu ý: Chỉ những phòng tiếp chuyện bằng <strong>Tiếng Việt</strong> mới có thể chọn vị Cara cụ thể; với <strong>Tiếng Anh</strong> hoặc <strong>Tiếng Trung</strong>, Hưu sẽ gửi trọn duyên lành qua hình thức <strong>Bánh xe số phận</strong>.
+                </span>
+              </div>
+
+              <div class="field" style="margin-top: 1.15rem;">
+                <label>Cường độ sử dụng HĐA <span class="req">*</span></label>
+                <div class="choice-pills choice-pills-2">
+                  <label class="choice-pill">
+                    <input type="radio" name="hdaIntensity" value="Hạn chế HĐA" checked />
+                    <span class="choice-pill-body">
+                      <strong>Hạn chế HĐA</strong>
+                      <small>Tiết chế vừa phải, giữ nhịp điệu nhẹ nhàng</small>
+                    </span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="hdaIntensity" value="Nhiều HĐA" />
+                    <span class="choice-pill-body">
+                      <strong>Nhiều HĐA</strong>
+                      <small>Sử dụng thường xuyên, giàu biểu cảm và tương tác</small>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Mục 5: Kết nối Cara -->
+            <fieldset class="form-group-block">
+              <legend>V. Kết nối với Cara <span class="req">*</span></legend>
+              <div class="choice-pills choice-pills-2">
+                <label class="choice-pill" id="specificCaraPill">
+                  <input type="radio" name="caraMethod" value="specific" checked />
+                  <span class="choice-pill-body">
+                    <strong>Yêu cầu vị Cara cụ thể</strong>
+                    <small id="specificCaraDesc">Chỉ dành cho phòng tiếp bằng Tiếng Việt (tùy duyên phận &amp; lịch của Cara)</small>
+                  </span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="caraMethod" value="wheel" />
+                  <span class="choice-pill-body">
+                    <strong>Bánh xe số phận</strong>
+                    <small>Để Hưu tự tay ghép đôi vị Cara có sự gắn kết với bạn</small>
+                  </span>
+                </label>
+              </div>
+
+              <div id="caraPickerWrap" class="cara-picker-wrap">
+                <div class="cara-picker-grid" id="caraPickerGrid"></div>
+                <span class="field-error" id="err-caraChoice"></span>
+              </div>
+
+              <div id="wheelNote" class="info-note" hidden>
+                Bạn đã chọn <strong>Bánh xe số phận</strong> — dựa trên giấc mơ và nhịp điệu của bạn, Hưu sẽ se duyên vị Cara phù hợp nhất và trả đơn vào Thứ Bảy.
+              </div>
+            </fieldset>
+
+            <!-- Nút gửi & trạng thái -->
+            <div class="form-submit-area">
+              <button type="submit" class="btn btn-gold btn-lg btn-full" id="submitBtn">
+                <span id="submitBtnLabel">Gửi Vé Thông Hành Giấc Mơ</span>
+              </button>
+              <p class="submit-footnote" id="submitFootnote"></p>
+            </div>
+          </form>
+
+          <!-- Cột phải: Bản xem trước tấm vé -->
+          <aside class="ticket-preview-column" aria-label="Bản xem trước Vé thông hành giấc mơ">
+            <div class="boarding-pass" id="boardingPass">
+              <div class="pass-top">
+                <div>
+                  <span class="pass-brand">【 HƯU — 休 】</span>
+                  <h3 class="pass-title">Vé Thông Hành Giấc Mơ</h3>
+                </div>
+                <span class="pass-stamp">THỨ 6 · THỨ 7</span>
+              </div>
+
+              <div class="pass-route">
+                <div>
+                  <small>ĐIỂM BẮT ĐẦU</small>
+                  <strong id="previewStartTime">…………</strong>
+                </div>
+                <div class="pass-route-mid">
+                  <span class="pass-route-arrow" aria-hidden="true">⟶</span>
+                  <small id="previewDuration" class="pass-duration-pill">Tối đa 2 tiếng</small>
+                </div>
+                <div>
+                  <small>ĐIỂM KẾT THÚC</small>
+                  <strong id="previewEndTime">…………</strong>
+                </div>
+              </div>
+
+              <div class="pass-divider" aria-hidden="true"></div>
+
+              <dl class="pass-details">
+                <div>
+                  <dt>Anam (Linh hồn)</dt>
+                  <dd id="previewAnam">Chưa điền tên</dd>
+                </div>
+                <div>
+                  <dt>Cõi phòng</dt>
+                  <dd id="previewRoom">Phòng Tỉnh Thức</dd>
+                </div>
+                <div id="previewAwakeRow">
+                  <dt>Nhánh đồng hành</dt>
+                  <dd id="previewAwake">Tỉnh Thức 1 — Cùng nhau dệt mộng</dd>
+                </div>
+                <div>
+                  <dt>Hình thức</dt>
+                  <dd id="previewMode">Phòng Chuyện</dd>
+                </div>
+                <div>
+                  <dt>Ngôn ngữ</dt>
+                  <dd id="previewLanguage">Tiếng Việt</dd>
+                </div>
+                <div>
+                  <dt>Cường độ HĐA</dt>
+                  <dd id="previewHda">Hạn chế HĐA</dd>
+                </div>
+                <div>
+                  <dt>Cara đồng hành</dt>
+                  <dd id="previewCara">Chưa chọn Cara</dd>
+                </div>
+                <div>
+                  <dt>Phác họa trên vé</dt>
+                  <dd id="previewContext" class="preview-context-text">Khoảng trống đang chờ được dệt nên…</dd>
+                </div>
+              </dl>
+
+              <div class="pass-footer">
+                <span>“Giấc mơ không chỉ để ngủ, mà còn để tìm lại chính mình.”</span>
+              </div>
+            </div>
+
+            <!-- Trạng thái gửi thành công -->
+            <div class="ticket-success-card" id="ticketSuccessCard" hidden>
+              <div class="success-seal">休</div>
+              <h3>Vé Thông Hành Đã Được Gửi Đi</h3>
+              <p id="successSummaryText">
+                Hưu đã nhận được tấm vé của bạn. Hãy nghỉ ngơi và chờ tin nhắn trả đơn từ Hưu vào Thứ Bảy qua Facebook nhé.
+              </p>
+              <div class="success-meta" id="successMetaBox"></div>
+              <button type="button" class="btn btn-ghost" id="newTicketBtn">Viết thêm một vé khác</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-slogan">
+        “Giữa một thực tại quá đỗi ồn ào và những rạn vỡ ẩn sâu trong tâm trí, giấc mơ không chỉ để ngủ, mà còn để tìm lại chính mình.”
+      </p>
+      <div class="footer-brand">【 HƯU — 休 】 · Nhận đơn Thứ Sáu (18:00 – 23:59) · Trả đơn Thứ Bảy</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox phóng to ảnh -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Đóng ảnh">&times;</button>
+    <div class="lightbox-inner">
+      <img src="" alt="" id="lightboxImg" />
+      <p id="lightboxCaption"></p>
+      <div class="lightbox-actions" id="lightboxActions"></div>
+    </div>
+  </div>
+
+  <!-- Canvas vụn sao phát sáng khi điền vé -->
+  <canvas id="stardustCanvas" class="stardust-canvas" aria-hidden="true"></canvas>
+
+  <script src="config.js?v=4"></script>
+  <script src="data.js?v=4"></script>
+  <script src="app.js?v=8"></script>
+</body>
+</html>
