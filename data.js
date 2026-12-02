@@ -20,7 +20,7 @@ window.HUU_DATA = {
       name: "Bùi Độ",
       image: "assets/caras/bui-do.jpg",
       quote: "Lò sưởi, cacao nóng và bánh quy bơ.",
-      tone: "Hơi ấm của lò sưởi giữa đêm đông phủ tuyết, tách cacao nóng, và sự điềm tĩnh khiến mọi bão giông dừng ngoài cửa.",
+      tone: "Hơi ấm của lò sưởi giữa đêm đông, tách cacao nóng quyện lấy mùi bánh quy bơ thơm lừng, sự điềm tĩnh của người ấy khiến mọi bão giông dừng bước ngoài cửa.",
     },
     {
       id: "elian",
