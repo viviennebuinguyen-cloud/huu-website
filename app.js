@@ -464,7 +464,7 @@
         "Hãy điền và gửi tấm vé của bạn trước 23:59 tối nay để Hưu sắp xếp lịch trình và trả đơn vào ngày mai (Thứ Bảy).";
       countdownBox.hidden = true;
     } else if (!strict || testUnlocked) {
-      headerGateText.textContent = "Chế độ kiểm tra · Đang mở";
+      headerGateText.textContent = "Mở cửa";
       gateBadge.textContent = "MỞ CỬA ĐÓN KHÁCH";
       gateBannerTitle.textContent = `Hôm nay là ${todayVi} — Chào mừng bạn đến với【 HƯU — 休 】`;
       gateBannerDesc.textContent =
