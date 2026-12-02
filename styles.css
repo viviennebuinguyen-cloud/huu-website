@@ -119,8 +119,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(4, 6, 11, 0.78);
-  backdrop-filter: blur(16px);
+  background: rgba(4, 6, 11, 0.95);
   border-bottom: 1px solid rgba(217, 190, 146, 0.12);
 }
 
@@ -562,7 +561,6 @@ img {
   background: rgba(11, 14, 20, 0.8);
   border: 1px solid rgba(217, 190, 146, 0.3);
   color: var(--gold-bright);
-  backdrop-filter: blur(8px);
 }
 
 .room-body {
@@ -846,7 +844,6 @@ img {
   color: var(--gold-bright);
   font-size: 0.72rem;
   cursor: pointer;
-  backdrop-filter: blur(6px);
 }
 
 .cara-card-footer {
@@ -1515,7 +1512,6 @@ img {
   inset: 0;
   z-index: 100;
   background: rgba(7, 9, 13, 0.9);
-  backdrop-filter: blur(10px);
   display: grid;
   place-items: center;
   padding: 1.5rem;
@@ -1660,7 +1656,6 @@ body.is-threshold-locked {
   background: rgba(8, 11, 18, 0.9);
   border: 1px solid rgba(217, 190, 146, 0.28);
   box-shadow: 0 28px 90px rgba(0, 0, 0, 0.78);
-  backdrop-filter: blur(12px);
   overflow: hidden;
   animation: thresholdFadeIn 0.8s ease both;
 }
