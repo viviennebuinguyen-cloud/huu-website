@@ -826,7 +826,7 @@
     if (!validateForm(values)) return;
 
     const payload = {
-      SolName: values.SolName,
+      anamName: values.SolName,
       facebookLink: normalizeUrl(values.facebookLink),
       startTime: values.startTime,
       endTime: values.endTime,
@@ -837,7 +837,7 @@
       language: values.language,
       hdaIntensity: values.hdaIntensity,
       boundaries: values.boundaries || "Không ghi chú thêm",
-      LunaChoice: values.LunaChoice,
+      caraChoice: values.LunaChoice,
       dreamContext:
         values.roomType === "Phòng Thường"
           ? "Không yêu cầu (Phòng Thường)"
