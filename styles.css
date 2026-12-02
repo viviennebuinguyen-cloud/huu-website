@@ -791,14 +791,14 @@ img {
   background: linear-gradient(to top, rgba(11, 14, 20, 0.9), transparent);
 }
 
-/* Caras Showcase */
-.caras-grid {
+/* Lunas Showcase */
+.Lunas-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
-.cara-card {
+.Luna-card {
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--bg-card-strong);
@@ -809,19 +809,19 @@ img {
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
-.cara-card:hover {
+.Luna-card:hover {
   transform: translateY(-4px);
   border-color: var(--gold);
 }
 
-.cara-poster-wrap {
+.Luna-poster-wrap {
   position: relative;
   aspect-ratio: 9 / 16;
   background: #0d1018;
   overflow: hidden;
 }
 
-.cara-poster-wrap img {
+.Luna-poster-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -829,11 +829,11 @@ img {
   transition: transform 0.4s ease;
 }
 
-.cara-card:hover .cara-poster-wrap img {
+.Luna-card:hover .Luna-poster-wrap img {
   transform: scale(1.02);
 }
 
-.cara-zoom-btn {
+.Luna-zoom-btn {
   position: absolute;
   top: 10px;
   right: 10px;
@@ -846,7 +846,7 @@ img {
   cursor: pointer;
 }
 
-.cara-card-footer {
+.Luna-card-footer {
   padding: 1.05rem 1.2rem 1.25rem;
   display: flex;
   align-items: flex-start;
@@ -855,18 +855,18 @@ img {
   flex: 1;
 }
 
-.cara-card-footer .btn {
+.Luna-card-footer .btn {
   flex-shrink: 0;
   margin-top: 0.15rem;
 }
 
-.cara-card-footer h3 {
+.Luna-card-footer h3 {
   font-family: "Noto Serif SC", "Noto Serif", serif;
   font-size: 1.45rem;
   margin: 0;
 }
 
-.cara-card-footer small {
+.Luna-card-footer small {
   display: block;
   color: var(--text-muted);
   font-size: 0.81rem;
@@ -1231,29 +1231,29 @@ img {
   color: #dbe6d4;
 }
 
-/* Mini Cara Picker inside Form */
-.cara-picker-wrap {
+/* Mini Luna Picker inside Form */
+.Luna-picker-wrap {
   margin-top: 1rem;
 }
 
-.cara-picker-grid {
+.Luna-picker-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.7rem;
 }
 
-.cara-mini-option {
+.Luna-mini-option {
   position: relative;
   cursor: pointer;
 }
 
-.cara-mini-option input {
+.Luna-mini-option input {
   position: absolute;
   opacity: 0;
   pointer-events: none;
 }
 
-.cara-mini-card {
+.Luna-mini-card {
   border-radius: var(--radius-sm);
   overflow: hidden;
   border: 1.5px solid rgba(217, 190, 146, 0.18);
@@ -1261,13 +1261,13 @@ img {
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.cara-mini-card img {
+.Luna-mini-card img {
   width: 100%;
   aspect-ratio: 9 / 14;
   object-fit: cover;
 }
 
-.cara-mini-name {
+.Luna-mini-name {
   padding: 0.45rem 0.55rem;
   display: flex;
   align-items: center;
@@ -1287,7 +1287,7 @@ img {
   cursor: pointer;
 }
 
-.cara-mini-option input:checked + .cara-mini-card {
+.Luna-mini-option input:checked + .Luna-mini-card {
   border-color: var(--gold-bright);
   box-shadow: 0 0 0 2px rgba(217, 190, 146, 0.3);
   transform: translateY(-2px);
@@ -1566,7 +1566,7 @@ img {
   }
 
   .rooms-grid,
-  .caras-grid {
+  .Lunas-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1589,7 +1589,7 @@ img {
   }
 
   .rooms-grid,
-  .caras-grid,
+  .Lunas-grid,
   .fields-row,
   .choice-pills,
   .choice-pills-2,
@@ -1605,7 +1605,7 @@ img {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .cara-picker-grid {
+  .Luna-picker-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
