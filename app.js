@@ -851,12 +851,11 @@
       const endpoint = (CONFIG.GOOGLE_SCRIPT_URL || "").trim();
       let modeNote = "";
 
-      if (endpoint) {
+     if (endpoint) {
         await fetch(endpoint, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload),
+          body: new URLSearchParams(payload),
         });
       } else {
         // Mô phỏng độ trễ nhẹ khi chưa gắn URL Apps Script
