@@ -858,7 +858,6 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload),
         });
-      }
       } else {
         // Mô phỏng độ trễ nhẹ khi chưa gắn URL Apps Script
         await new Promise((r) => setTimeout(r, 450));
