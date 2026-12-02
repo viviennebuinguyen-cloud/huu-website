@@ -28,8 +28,8 @@
   const boundariesReqMark = document.getElementById("boundariesReqMark");
   const boundariesHint = document.getElementById("boundariesHint");
 
-  const caraPickerWrap = document.getElementById("caraPickerWrap");
-  const caraPickerGrid = document.getElementById("caraPickerGrid");
+  const LunaPickerWrap = document.getElementById("LunaPickerWrap");
+  const LunaPickerGrid = document.getElementById("LunaPickerGrid");
   const wheelNote = document.getElementById("wheelNote");
 
   const startTimeInput = document.getElementById("startTime");
@@ -76,14 +76,14 @@
     }
   }
 
-  // --- Helper: Select a specific Cara programmatically ---
-  function selectCara(caraName) {
+  // --- Helper: Select a specific Luna programmatically ---
+  function selectLuna(carSole) {
     const lang = form.querySelector('input[name="language"]:checked')?.value || "Tiếng Việt";
     if (lang === "Tiếng Việt") {
-      const methodSpecific = form.querySelector('input[name="caraMethod"][value="specific"]');
+      const methodSpecific = form.querySelector('input[name="LunaMethod"][value="specific"]');
       if (methodSpecific) methodSpecific.checked = true;
-      const caraRadio = form.querySelector(`input[name="caraChoice"][value="${CSS.escape(caraName)}"]`);
-      if (caraRadio) caraRadio.checked = true;
+      const LunaRadio = form.querySelector(`input[name="LunaChoice"][value="${CSS.escape(carSole)}"]`);
+      if (LunaRadio) LunaRadio.checked = true;
     }
     updateConditionalFields();
     updateLivePreview();
@@ -231,52 +231,52 @@
     });
   }
 
-  // --- Render Cara Showcase + Mini Picker ---
-  function renderCaras() {
-    const showcase = document.getElementById("carasGrid");
+  // --- Render Luna Showcase + Mini Picker ---
+  function renderLunas() {
+    const showcase = document.getElementById("LunasGrid");
 
-    DATA.caras.forEach((cara, index) => {
+    DATA.Lunas.forEach((Luna, index) => {
       // 1. Showcase Card
       const card = document.createElement("article");
-      card.className = "cara-card";
+      card.className = "Luna-card";
 
       const posterWrap = document.createElement("div");
-      posterWrap.className = "cara-poster-wrap";
+      posterWrap.className = "Luna-poster-wrap";
 
       const img = document.createElement("img");
-      img.src = cara.image;
-      img.alt = `Cara ${cara.name}`;
+      img.src = Luna.image;
+      img.alt = `Luna ${Luna.name}`;
       img.loading = "lazy";
       img.addEventListener("click", () =>
-        openLightbox(cara.image, `${cara.name} — “${cara.quote}”`, cara.name)
+        openLightbox(Luna.image, `${Luna.name} — “${Luna.quote}”`, Luna.name)
       );
 
       const zoomBtn = document.createElement("button");
       zoomBtn.type = "button";
-      zoomBtn.className = "cara-zoom-btn";
+      zoomBtn.className = "Luna-zoom-btn";
       zoomBtn.textContent = "Phóng to";
       zoomBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        openLightbox(cara.image, `${cara.name} — “${cara.quote}”`, cara.name);
+        openLightbox(Luna.image, `${Luna.name} — “${Luna.quote}”`, Luna.name);
       });
 
       posterWrap.append(img, zoomBtn);
 
       const footer = document.createElement("div");
-      footer.className = "cara-card-footer";
+      footer.className = "Luna-card-footer";
 
       const info = document.createElement("div");
       const h3 = document.createElement("h3");
-      h3.textContent = cara.name;
+      h3.textContent = Luna.name;
       const small = document.createElement("small");
-      small.textContent = cara.tone;
+      small.textContent = Luna.tone;
       info.append(h3, small);
 
       const chooseBtn = document.createElement("button");
       chooseBtn.type = "button";
       chooseBtn.className = "btn btn-ghost btn-sm";
       chooseBtn.textContent = "Chọn";
-      chooseBtn.addEventListener("click", () => selectCara(cara.name));
+      chooseBtn.addEventListener("click", () => selectLuna(Luna.name));
 
       footer.append(info, chooseBtn);
       card.append(posterWrap, footer);
@@ -284,61 +284,61 @@
 
       // 2. Mini Picker Option inside Ticket Form
       const label = document.createElement("label");
-      label.className = "cara-mini-option";
+      label.className = "Luna-mini-option";
 
       const radio = document.createElement("input");
       radio.type = "radio";
-      radio.name = "caraChoice";
-      radio.value = cara.name;
+      radio.name = "LunaChoice";
+      radio.value = Luna.name;
       if (index === 0) radio.checked = true;
 
       const miniCard = document.createElement("div");
-      miniCard.className = "cara-mini-card";
+      miniCard.className = "Luna-mini-card";
 
       const miniImg = document.createElement("img");
-      miniImg.src = cara.image;
-      miniImg.alt = cara.name;
+      miniImg.src = Luna.image;
+      miniImg.alt = Luna.name;
       miniImg.loading = "lazy";
 
       const nameBar = document.createElement("div");
-      nameBar.className = "cara-mini-name";
+      nameBar.className = "Luna-mini-name";
 
       const nameSpan = document.createElement("span");
-      nameSpan.textContent = cara.name;
+      nameSpan.textContent = Luna.name;
 
       const miniZoom = document.createElement("button");
       miniZoom.type = "button";
       miniZoom.className = "mini-zoom-trigger";
       miniZoom.textContent = "Xem";
-      miniZoom.title = `Xem thẻ của ${cara.name}`;
+      miniZoom.title = `Xem thẻ của ${Luna.name}`;
       miniZoom.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
-        openLightbox(cara.image, `${cara.name} — “${cara.quote}”`, cara.name);
+        openLightbox(Luna.image, `${Luna.name} — “${Luna.quote}”`, Luna.name);
       });
 
       nameBar.append(nameSpan, miniZoom);
       miniCard.append(miniImg, nameBar);
       label.append(radio, miniCard);
-      caraPickerGrid.appendChild(label);
+      LunaPickerGrid.appendChild(label);
     });
   }
 
   // --- Lightbox ---
-  function openLightbox(src, caption, selectCaraName) {
+  function openLightbox(src, caption, selectCarSole) {
     lightboxImg.src = src;
     lightboxImg.alt = caption || "";
     lightboxCaption.textContent = caption || "";
     lightboxActions.innerHTML = "";
 
-    if (selectCaraName) {
+    if (selectCarSole) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn btn-gold btn-sm";
-      btn.textContent = `Chọn ${selectCaraName} đồng hành`;
+      btn.textContent = `Chọn ${selectCarSole} đồng hành`;
       btn.addEventListener("click", () => {
         closeLightbox();
-        selectCara(selectCaraName);
+        selectLuna(selectCarSole);
       });
       lightboxActions.appendChild(btn);
     }
@@ -494,7 +494,7 @@
     submitBtn.disabled = !open || isSubmitting;
     if (!open) {
       submitBtnLabel.textContent = "Nút gửi mở lúc 18:00 – 23:59 Thứ Sáu (GMT+7)";
-      submitFootnote.textContent = "Hẹn gặp Anam vào khung giờ 18:00 – 23:59 Thứ Sáu để gửi Vé thông hành giấc mơ.";
+      submitFootnote.textContent = "Hẹn gặp Sol vào khung giờ 18:00 – 23:59 Thứ Sáu để gửi Vé thông hành giấc mơ.";
     } else if (isSubmitting) {
       submitBtnLabel.textContent = "Đang gửi tấm vé vào cõi mộng…";
     } else {
@@ -581,14 +581,14 @@
       form.querySelector('input[name="language"]:checked')?.value || "Tiếng Việt";
     const hdaIntensity =
       form.querySelector('input[name="hdaIntensity"]:checked')?.value || "Hạn chế HĐA";
-    const caraMethod = form.querySelector('input[name="caraMethod"]:checked')?.value || "specific";
-    const specificCara = form.querySelector('input[name="caraChoice"]:checked')?.value || "";
+    const LunaMethod = form.querySelector('input[name="LunaMethod"]:checked')?.value || "specific";
+    const specificLuna = form.querySelector('input[name="LunaChoice"]:checked')?.value || "";
     const startTime = startTimeInput.value.trim();
     const endTime = endTimeInput.value.trim();
     const timeInfo = evaluateTimeRange(startTime, endTime);
 
     return {
-      anamName: document.getElementById("anamName").value.trim(),
+      SolName: document.getElementById("SolName").value.trim(),
       facebookLink: document.getElementById("facebookLink").value.trim(),
       startTime,
       endTime,
@@ -600,8 +600,8 @@
       language,
       hdaIntensity,
       boundaries: boundariesInput.value.trim(),
-      caraMethod,
-      caraChoice: caraMethod === "wheel" ? "Bánh xe số phận (Hưu ghép đôi)" : specificCara,
+      LunaMethod,
+      LunaChoice: LunaMethod === "wheel" ? "Bánh xe số phận (Hưu ghép đôi)" : specificLuna,
     };
   }
 
@@ -624,7 +624,7 @@
       dreamContextInput.placeholder =
         "Hãy miêu tả bối cảnh, thời gian, không gian, nhân vật bạn muốn hóa thân hoặc hướng câu chuyện bạn mong muốn…";
       dreamContextHint.textContent =
-        "Khoảng trống trên vé là vô tận — Cara sẽ bước vào với tâm thế tờ giấy trắng để đồng hành cùng kịch bản của bạn.";
+        "Khoảng trống trên vé là vô tận — Luna sẽ bước vào với tâm thế tờ giấy trắng để đồng hành cùng kịch bản của bạn.";
     }
 
     boundariesReqMark.hidden = !isTxmt;
@@ -632,20 +632,20 @@
       ? "Bắt buộc với Phòng TXTM (Không H): vui lòng vạch rõ giới hạn để đôi bên có một chuyến đi trọn vẹn."
       : "Không bắt buộc với Phòng Chuyện, nhưng bạn vẫn có thể ghi chú điều cần tránh nếu muốn.";
 
-    const specificPill = document.getElementById("specificCaraPill");
-    const specificCaraDesc = document.getElementById("specificCaraDesc");
-    const methodSpecific = form.querySelector('input[name="caraMethod"][value="specific"]');
-    const methodWheel = form.querySelector('input[name="caraMethod"][value="wheel"]');
+    const specificPill = document.getElementById("specificLunaPill");
+    const specificLunaDesc = document.getElementById("specificLunaDesc");
+    const methodSpecific = form.querySelector('input[name="LunaMethod"][value="specific"]');
+    const methodWheel = form.querySelector('input[name="LunaMethod"][value="wheel"]');
     const isVietnamese = values.language === "Tiếng Việt";
 
     if (!isVietnamese) {
       if (methodSpecific) methodSpecific.disabled = true;
       if (methodWheel) methodWheel.checked = true;
       if (specificPill) specificPill.classList.add("is-disabled");
-      if (specificCaraDesc) {
-        specificCaraDesc.textContent = "Đang khóa — chỉ dành cho phòng tiếp bằng Tiếng Việt";
+      if (specificLunaDesc) {
+        specificLunaDesc.textContent = "Đang khóa — chỉ dành cho phòng tiếp bằng Tiếng Việt";
       }
-      caraPickerWrap.hidden = true;
+      LunaPickerWrap.hidden = true;
       wheelNote.hidden = false;
       wheelNote.innerHTML = "";
       const lead = document.createTextNode("Với phòng tiếp chuyện bằng ");
@@ -655,24 +655,24 @@
       const wheelStrong = document.createElement("strong");
       wheelStrong.textContent = "Bánh xe số phận";
       const tail = document.createTextNode(
-        " để duyên phận sắp đặt vị Cara đồng hành phù hợp nhất cho bạn. (Nếu muốn tự chọn Cara cụ thể, vui lòng chọn Tiếng Việt ở Mục IV.)"
+        " để duyên phận sắp đặt vị Luna đồng hành phù hợp nhất cho bạn. (Nếu muốn tự chọn Luna cụ thể, vui lòng chọn Tiếng Việt ở Mục IV.)"
       );
       wheelNote.append(lead, langStrong, mid, wheelStrong, tail);
     } else {
       if (methodSpecific) methodSpecific.disabled = false;
       if (specificPill) specificPill.classList.remove("is-disabled");
-      if (specificCaraDesc) {
-        specificCaraDesc.textContent = "Chỉ dành cho phòng tiếp bằng Tiếng Việt (tùy duyên phận & lịch của Cara)";
+      if (specificLunaDesc) {
+        specificLunaDesc.textContent = "Chỉ dành cho phòng tiếp bằng Tiếng Việt (tùy duyên phận & lịch của Luna)";
       }
-      const isWheel = values.caraMethod === "wheel";
-      caraPickerWrap.hidden = isWheel;
+      const isWheel = values.LunaMethod === "wheel";
+      LunaPickerWrap.hidden = isWheel;
       wheelNote.hidden = !isWheel;
       wheelNote.innerHTML = "";
       const lead = document.createTextNode("Bạn đã chọn ");
       const wheelStrong = document.createElement("strong");
       wheelStrong.textContent = "Bánh xe số phận";
       const tail = document.createTextNode(
-        " — dựa trên giấc mơ và nhịp điệu của bạn, Hưu sẽ se duyên vị Cara phù hợp nhất và trả đơn vào Thứ Bảy."
+        " — dựa trên giấc mơ và nhịp điệu của bạn, Hưu sẽ se duyên vị Luna phù hợp nhất và trả đơn vào Thứ Bảy."
       );
       wheelNote.append(lead, wheelStrong, tail);
     }
@@ -701,7 +701,7 @@
       timeDurationStatus.textContent = v.timeInfo.error;
     }
 
-    document.getElementById("previewAnam").textContent = v.anamName || "Chưa điền tên";
+    document.getElementById("previewSol").textContent = v.SolName || "Chưa điền tên";
     document.getElementById("previewRoom").textContent = v.roomType;
 
     const previewAwakeRow = document.getElementById("previewAwakeRow");
@@ -715,7 +715,7 @@
     document.getElementById("previewMode").textContent = v.conversationMode;
     document.getElementById("previewLanguage").textContent = v.language;
     document.getElementById("previewHda").textContent = v.hdaIntensity;
-    document.getElementById("previewCara").textContent = v.caraChoice || "Chưa chọn Cara";
+    document.getElementById("previewLuna").textContent = v.LunaChoice || "Chưa chọn Luna";
 
     const previewContext = document.getElementById("previewContext");
     if (v.roomType === "Phòng Thường") {
@@ -766,8 +766,8 @@
       valid = false;
     };
 
-    if (!values.anamName) {
-      markError("anamName", "Vui lòng cho Hưu biết tên hoặc biệt danh của bạn.", document.getElementById("anamName"));
+    if (!values.SolName) {
+      markError("SolName", "Vui lòng cho Hưu biết tên hoặc biệt danh của bạn.", document.getElementById("SolName"));
     }
 
     if (!values.facebookLink) {
@@ -806,8 +806,8 @@
       );
     }
 
-    if (values.caraMethod === "specific" && !values.caraChoice) {
-      markError("caraChoice", "Vui lòng chọn một vị Cara đồng hành.", caraPickerGrid);
+    if (values.LunaMethod === "specific" && !values.LunaChoice) {
+      markError("LunaChoice", "Vui lòng chọn một vị Luna đồng hành.", LunaPickerGrid);
     }
 
     if (firstErrorEl && typeof firstErrorEl.focus === "function") {
@@ -826,7 +826,7 @@
     if (!validateForm(values)) return;
 
     const payload = {
-      anamName: values.anamName,
+      SolName: values.SolName,
       facebookLink: normalizeUrl(values.facebookLink),
       startTime: values.startTime,
       endTime: values.endTime,
@@ -837,7 +837,7 @@
       language: values.language,
       hdaIntensity: values.hdaIntensity,
       boundaries: values.boundaries || "Không ghi chú thêm",
-      caraChoice: values.caraChoice,
+      LunaChoice: values.LunaChoice,
       dreamContext:
         values.roomType === "Phòng Thường"
           ? "Không yêu cầu (Phòng Thường)"
@@ -880,19 +880,19 @@
 
     const summaryEl = document.getElementById("successSummaryText");
     summaryEl.textContent =
-      `Hưu đã tiếp nhận Vé thông hành của ${payload.anamName}. Hẹn bạn vào Thứ Bảy, Hưu sẽ nhắn tin trả đơn qua Facebook bạn đã để lại.` +
+      `Hưu đã tiếp nhận Vé thông hành của ${payload.SolName}. Hẹn bạn vào Thứ Bảy, Hưu sẽ nhắn tin trả đơn qua Facebook bạn đã để lại.` +
       (modeNote || "");
 
     successMetaBox.innerHTML = "";
     const rows = [
-      ["Anam", payload.anamName],
+      ["Sol", payload.SolName],
       ["Facebook", payload.facebookLink],
       ["Khung giờ", `${payload.startTime} ⟶ ${payload.endTime} (${payload.durationLabel})`],
       ["Cõi phòng", payload.awakeMode !== "-" ? `${payload.roomType} (${payload.awakeMode})` : payload.roomType],
       ["Hình thức", payload.conversationMode],
       ["Ngôn ngữ", payload.language],
       ["Cường độ HĐA", payload.hdaIntensity],
-      ["Cara", payload.caraChoice],
+      ["Luna", payload.LunaChoice],
     ];
     rows.forEach(([k, val]) => {
       const line = document.createElement("div");
@@ -1209,7 +1209,7 @@
   renderRooms();
   renderModes();
   renderGallery();
-  renderCaras();
+  renderLunas();
   updateConditionalFields();
   updateLivePreview();
   updateGateUI();
