@@ -1,5 +1,5 @@
 /**
- * Dữ liệu nội dung của 【 HƯU — 休 】
+- Dữ liệu nội dung của 【 HƯU — 休 】
  */
 window.HUU_DATA = {
   musicTracks: [
@@ -7,7 +7,7 @@ window.HUU_DATA = {
     "assets/audio/song-2.mp3",
   ],
 
-  caras: [
+  Lunas: [
     {
       id: "bianca",
       name: "Bianca",
@@ -81,13 +81,13 @@ window.HUU_DATA = {
       image: "assets/scenes/normal-room-ocean.jpg",
       needsContext: false,
       description:
-        "Dành cho những Anam bước vào Hưu với tâm thế hoàn toàn trống rỗng, không mang theo kịch bản, áp lực hay ẩn số nào. Bạn chỉ cần tựa lưng xuống và buông lỏng tâm trí; Cara sẽ tinh tế dắt tay bạn, lắng nghe những câu chuyện chân thật và hiện thực nhất.",
+        "Dành cho những Sol bước vào Hưu với tâm thế hoàn toàn trống rỗng, không mang theo kịch bản, áp lực hay ẩn số nào. Bạn chỉ cần tựa lưng xuống và buông lỏng tâm trí; Luna sẽ tinh tế dắt tay bạn, lắng nghe những câu chuyện chân thật và hiện thực nhất.",
       badge: "Không cần điền bối cảnh",
     },
     {
       id: "Phòng Tỉnh Thức",
       title: "Phòng Tỉnh Thức",
-      subtitle: "Anam là đấng sáng tạo · Cara nhập mộng nguyên bản",
+      subtitle: "Sol là đấng sáng tạo · Luna nhập mộng nguyên bản",
       image: "assets/scenes/room-floating-doors.jpg",
       needsContext: true,
       hasSubOptions: true,
@@ -96,17 +96,17 @@ window.HUU_DATA = {
           id: "Tỉnh Thức 1 — Cùng nhau dệt mộng",
           label: "Tỉnh Thức 1 — Cùng nhau dệt mộng",
           detail:
-            "Anam phác họa bối cảnh và trao đổi trước với Cara về hướng phát triển câu chuyện để đồng hành theo mong muốn.",
+            "Sol phác họa bối cảnh và trao đổi trước với Luna về hướng phát triển câu chuyện để đồng hành theo mong muốn.",
         },
         {
           id: "Tỉnh Thức 2 — Để mộng cảnh tự dẫn lối",
           label: "Tỉnh Thức 2 — Để mộng cảnh tự dẫn lối",
           detail:
-            "Anam chỉ phác họa bối cảnh ban đầu; mọi tình tiết được phát triển tự nhiên trong quá trình gặp gỡ mà không trao đổi trước.",
+            "Sol chỉ phác họa bối cảnh ban đầu; mọi tình tiết được phát triển tự nhiên trong quá trình gặp gỡ mà không trao đổi trước.",
         },
       ],
       description:
-        "Tại không gian này, Anam toàn quyền nắm giữ cốt truyện, bối cảnh và định đoạt mọi diễn biến. Cara tiến vào giấc mơ như một tờ giấy trắng, đón nhận tình huống bằng phản ứng bản năng và tự nhiên nhất.",
+        "Tại không gian này, Sol toàn quyền nắm giữ cốt truyện, bối cảnh và định đoạt mọi diễn biến. Luna tiến vào giấc mơ như một tờ giấy trắng, đón nhận tình huống bằng phản ứng bản năng và tự nhiên nhất.",
       badge: "Tự do sáng tạo kịch bản",
     },
     {
@@ -116,7 +116,7 @@ window.HUU_DATA = {
       image: "assets/scenes/cosmos-whale.jpg",
       needsContext: true,
       description:
-        "Từ chối mọi kịch tính hay nút thắt phức tạp. Anam chỉ cần phác họa đôi nét về một bối cảnh mình nhung nhớ. Cả hai hòa mình vào cuộn phim ký ức êm đềm — bạn không cần nói nhiều, chỉ cần nhắm mắt và cảm nhận sự hiện diện ấm áp bên cạnh.",
+        "Từ chối mọi kịch tính hay nút thắt phức tạp. Sol chỉ cần phác họa đôi nét về một bối cảnh mình nhung nhớ. Cả hai hòa mình vào cuộn phim ký ức êm đềm — bạn không cần nói nhiều, chỉ cần nhắm mắt và cảm nhận sự hiện diện ấm áp bên cạnh.",
       badge: "Êm đềm · Không drama",
     },
   ],
