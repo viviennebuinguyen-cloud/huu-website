@@ -852,21 +852,13 @@
       let modeNote = "";
 
       if (endpoint) {
-        const res = await fetch(endpoint, {
+        await fetch(endpoint, {
           method: "POST",
+          mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload),
         });
-        const text = await res.text();
-        let json = null;
-        try {
-          json = JSON.parse(text);
-        } catch {
-          json = null;
-        }
-        if (!res.ok || (json && json.ok === false)) {
-          throw new Error((json && json.error) || "Không thể ghi vào Google Sheet.");
-        }
+      }
       } else {
         // Mô phỏng độ trễ nhẹ khi chưa gắn URL Apps Script
         await new Promise((r) => setTimeout(r, 450));
