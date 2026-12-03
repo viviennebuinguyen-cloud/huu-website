@@ -1720,3 +1720,40 @@ body.is-threshold-locked {
     transform: translateY(0);
   }
 }
+/* ================= GIAO DIỆN GIÁNG SINH (NOEL) ================= */
+:root {
+  --bg-deep: #060a09;
+  --bg-card: rgba(13, 21, 18, 0.86);
+  --bg-card-strong: rgba(15, 24, 21, 0.95);
+  --gold: #e5c687;
+  --gold-bright: #f7e1b5;
+  --gold-border: rgba(229, 198, 135, 0.32);
+  --rose-soft: #d96b70;
+}
+
+.ambient-glow-1 {
+  background: radial-gradient(circle, #7a232b, transparent 70%);
+  opacity: 0.22;
+}
+
+.ambient-glow-2 {
+  background: radial-gradient(circle, #1b4d3e, transparent 70%);
+  opacity: 0.24;
+}
+
+.boarding-pass {
+  background:
+    radial-gradient(circle at top right, rgba(217, 107, 112, 0.16), transparent 52%),
+    radial-gradient(circle at bottom left, rgba(27, 77, 62, 0.22), transparent 55%),
+    linear-gradient(160deg, #1a2421, #0f1614);
+  border-color: rgba(229, 198, 135, 0.48);
+}
+
+.noel-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 85;
+}
