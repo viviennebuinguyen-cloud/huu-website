@@ -2144,3 +2144,14 @@ body.is-threshold-locked {
     text-shadow: 0 1px 6px rgba(38, 16, 56, 0.85) !important;
   }
 }
+/* Trả lại nền tối/kính gốc cho các ô lựa chọn trong form điền đơn (tránh bị ám tím) */
+.noel-festive-card button:not(.noel-twilight-card button),
+.noel-festive-card label:not(.noel-twilight-card label),
+.noel-festive-card [role="radio"],
+.noel-festive-card [role="checkbox"],
+.noel-festive-card [class*="option"]:not(.noel-twilight-card *),
+.noel-festive-card [class*="choice"]:not(.noel-twilight-card *) {
+  background: rgba(20, 24, 28, 0.72) !important;
+  border-color: rgba(229, 198, 135, 0.28) !important;
+  box-shadow: none !important;
+}
