@@ -1271,7 +1271,7 @@
     }
     drawSnow();
   })();
-// --- Trang trí Cây thông Noel ảnh thật (Chuẩn ảnh mẫu 100%) ---
+// --- Trang trí Giáng Sinh sống động: Santa bay + Tất đung đưa + Sao băng + Cây thông ---
   (function initAllNoelDecorations() {
     function createRibbonSilkTreeHtml() {
       return `
@@ -1284,18 +1284,103 @@
       </div>`;
     }
 
-    // 1. Màn 1
+    // SVG cỗ xe tuần lộc Ông già Noel bay lướt kèm bụi sao
+    function createSantaSleighHtml() {
+      return `
+      <div class="noel-santa-track">
+        <div class="noel-santa-sleigh">
+          <svg width="185" height="52" viewBox="0 0 210 58" fill="none">
+            <!-- Dải bụi sao phép thuật rải phía sau -->
+            <circle class="noel-trail-1" cx="10" cy="38" r="2.2" fill="#fff7d6"/>
+            <circle class="noel-trail-2" cx="24" cy="33" r="1.6" fill="#ffe6a3"/>
+            <circle class="noel-trail-3" cx="36" cy="40" r="2.4" fill="#fff7d6"/>
+            <circle class="noel-trail-1" cx="48" cy="35" r="1.5" fill="#ffd97d"/>
+            <path d="M8 38 Q32 42 56 36" stroke="#ffe6a3" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="2 3"/>
+
+            <!-- Xe trượt tuyết vàng kim -->
+            <path d="M54 41 Q82 44 98 36" stroke="#ffe6a3" stroke-width="2" stroke-linecap="round"/>
+            <path d="M62 40 L65 35 M84 40 L87 35" stroke="#ffe6a3" stroke-width="1.5"/>
+            <path d="M58 35 L90 35 L94 25 L66 25 L58 35 Z" fill="#c99b42" fill-opacity="0.55" stroke="#fff0c2" stroke-width="1.3"/>
+            <!-- Túi quà sau xe -->
+            <circle cx="64" cy="23" r="4.5" fill="#d94848" stroke="#ffe6a3" stroke-width="0.8"/>
+            <!-- Ông già Noel -->
+            <circle cx="76" cy="20" r="4.8" fill="#fff3d6"/>
+            <path d="M71 17 L77 11 L82 17 Z" fill="#e04343"/>
+            <circle cx="77" cy="10.5" r="1.5" fill="#ffffff"/>
+
+            <!-- Dây cương ánh kim nối tới đàn tuần lộc -->
+            <path d="M93 28 Q118 31 140 25" stroke="#ffe8ad" stroke-width="1" stroke-dasharray="2 2"/>
+
+            <!-- Tuần lộc 1 -->
+            <g class="noel-reindeer-gallop">
+              <path d="M138 29 L150 29 L155 21 L160 23 M140 29 L136 38 M149 29 L153 38 M154 21 L151 14 M156 21 L160 15"
+                stroke="#ffe8ad" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <!-- Tuần lộc 2 dẫn đầu (mũi đỏ Rudolf chớp sáng) -->
+            <g class="noel-reindeer-gallop-lead">
+              <path d="M168 25 L181 25 L186 17 L192 19 M170 25 L166 34 M180 25 L184 34 M185 17 L182 10 M187 17 L191 11"
+                stroke="#fff7de" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle class="noel-rudolf-nose" cx="193" cy="19" r="2.6" fill="#ff4d4d"/>
+            </g>
+          </svg>
+        </div>
+      </div>`;
+    }
+
+    // SVG phụ kiện góc trên: Cành thông, Tất Noel đỏ vàng đung đưa & Kẹo gậy
+    function createCornerGarlandSvg(side) {
+      const flip = side === "right" ? 'style="transform: scaleX(-1);"' : "";
+      return `
+      <svg class="noel-corner-ornament noel-corner-${side}" ${flip} width="96" height="96" viewBox="0 0 100 100" fill="none">
+        <defs>
+          <linearGradient id="stocking-red-${side}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e34b4b"/>
+            <stop offset="100%" stop-color="#7a161b"/>
+          </linearGradient>
+        </defs>
+        <!-- Nhánh thông rủ góc -->
+        <path d="M4 6 Q42 8 86 4" stroke="#2d5a42" stroke-width="5" stroke-linecap="round"/>
+        <path d="M6 4 Q8 40 4 84" stroke="#2d5a42" stroke-width="5" stroke-linecap="round"/>
+        <path d="M12 10 Q44 16 74 10" stroke="#4f8c6b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 4"/>
+        <path d="M10 14 Q16 42 10 72" stroke="#4f8c6b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 4"/>
+
+        <!-- Quả châu & quả tầm gửi lấp lánh -->
+        <circle cx="24" cy="14" r="3.2" fill="#e04848"/>
+        <circle class="noel-bauble-1" cx="31" cy="16" r="2.8" fill="#ffe6a3"/>
+        <circle cx="15" cy="26" r="3.2" fill="#e04848"/>
+
+        <!-- Kẹo gậy (Candy Cane) treo nghiêng -->
+        <g class="noel-swing-slow" transform="translate(56, 10) rotate(16)">
+          <path d="M6 26 L6 8 A5 5 0 0 1 16 8 L16 11" stroke="#fff8eb" stroke-width="4" stroke-linecap="round"/>
+          <path d="M6 26 L6 8 A5 5 0 0 1 16 8 L16 11" stroke="#d13838" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 4"/>
+        </g>
+
+        <!-- Tất Noel đung đưa -->
+        <g class="noel-swing-item" transform="translate(23, 15)">
+          <path d="M8 6 L20 6 L20 22 C20 27, 27 27, 27 32 C27 36, 22 38, 16 38 L10 38 C6 38, 5 33, 8 29 L8 6 Z"
+            fill="url(#stocking-red-${side})" stroke="#f7e1b5" stroke-width="0.9"/>
+          <rect x="6" y="4" width="16" height="6" rx="2" fill="#fff8eb" stroke="#d4a64a" stroke-width="0.8"/>
+          <circle cx="14" cy="21" r="1.6" fill="#ffe6a3"/>
+        </g>
+      </svg>`;
+    }
+
+    // 1. Màn 1: Santa bay ngang đỉnh màn hình + Tất Noel đung đưa ở 2 góc thiệp + Cây thông
+    const dreamThreshold = document.querySelector(".dream-threshold");
+    if (dreamThreshold) {
+      dreamThreshold.insertAdjacentHTML("afterbegin", createSantaSleighHtml());
+    }
+
     const thresholdCard = document.querySelector(".threshold-card");
     if (thresholdCard) {
+      thresholdCard.insertAdjacentHTML("beforeend", createCornerGarlandSvg("left"));
+      thresholdCard.insertAdjacentHTML("beforeend", createCornerGarlandSvg("right"));
+
       const topLabel = thresholdCard.querySelector(".threshold-label, .eyebrow");
       if (topLabel) {
         topLabel.innerHTML =
           '<span style="display:block;margin-bottom:0.35rem;color:#f5e2b8;">MÙA GIÁNG SINH AN LÀNH,</span>TRẠM DỪNG CHÂN GIỮA THỰC VÀ MỘNG';
-      } else {
-        const label = document.createElement("p");
-        label.className = "noel-top-subtitle";
-        label.textContent = "MÙA GIÁNG SINH AN LÀNH,";
-        thresholdCard.prepend(label);
       }
 
       const titleEl = thresholdCard.querySelector(".threshold-title");
@@ -1307,9 +1392,11 @@
       }
     }
 
-    // 2. Giao diện chính (Hero)
+    // 2. Giao diện chính (Hero): Santa bay trên bầu trời đêm + Cây thông
     const heroContent = document.querySelector(".hero-content");
     if (heroContent) {
+      heroContent.insertAdjacentHTML("afterbegin", createSantaSleighHtml());
+
       const heroTitle = heroContent.querySelector("h1, .hero-title");
       if (heroTitle) {
         const heroDivider = document.createElement("div");
@@ -1321,5 +1408,5 @@
 
     // 3. Huy hiệu Giáng Sinh trên Vé Thông Hành
     const passStamp = document.querySelector(".pass-stamp");
-    if (passStamp) passStamp.textContent = "🎄 NOEL · VÉ MỘNG";
+    if (passStamp) passStamp.textContent = "🎅 NOEL · VÉ MỘNG";
   })();
