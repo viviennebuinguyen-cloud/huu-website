@@ -1271,3 +1271,105 @@
     }
     drawSnow();
   })();
+// --- Trang trí Cây thông, Quả châu & Dây đèn Giáng Sinh (Màn 1 + Giao diện chính) ---
+  (function initAllNoelDecorations() {
+    const treeSvgHtml = `
+      <svg width="76" height="88" viewBox="0 0 100 115" fill="none" style="display:block;margin:0 auto;">
+        <polygon class="noel-star-pulse" points="50,3 53.5,11 62,11.5 55.5,17 57.5,25 50,20.5 42.5,25 44.5,17 38,11.5 46.5,11" fill="#f7e1b5"/>
+        <polygon points="50,20 27,48 73,48" fill="#1e5440" stroke="#e5c687" stroke-width="1"/>
+        <polygon points="50,37 21,70 79,70" fill="#184736" stroke="#e5c687" stroke-width="1"/>
+        <polygon points="50,56 14,94 86,94" fill="#133b2d" stroke="#e5c687" stroke-width="1.1"/>
+        <rect x="44" y="94" width="12" height="14" rx="2" fill="#5c3d28" stroke="#e5c687" stroke-width="0.9"/>
+        <circle class="noel-bauble-1" cx="42" cy="41" r="2.8" fill="#e05a63"/>
+        <circle class="noel-bauble-2" cx="58" cy="43" r="2.5" fill="#f7e1b5"/>
+        <circle class="noel-bauble-2" cx="35" cy="62" r="3" fill="#f7e1b5"/>
+        <circle class="noel-bauble-1" cx="52" cy="58" r="2.7" fill="#e05a63"/>
+        <circle class="noel-bauble-2" cx="65" cy="64" r="2.8" fill="#fff3d6"/>
+        <circle class="noel-bauble-1" cx="29" cy="84" r="3.2" fill="#e05a63"/>
+        <circle class="noel-bauble-2" cx="46" cy="80" r="2.9" fill="#f7e1b5"/>
+        <circle class="noel-bauble-1" cx="61" cy="86" r="3.1" fill="#e05a63"/>
+        <circle class="noel-bauble-2" cx="73" cy="82" r="2.7" fill="#f7e1b5"/>
+      </svg>`;
+
+    const cornerSvgHtml = `
+      <svg width="100" height="100" viewBox="0 0 120 120" fill="none">
+        <path d="M0 0 C45 10, 82 32, 112 72" stroke="#245c47" stroke-width="5" stroke-linecap="round"/>
+        <path d="M16 5 C28 24, 34 38, 28 56" stroke="#2d6e55" stroke-width="3" stroke-linecap="round"/>
+        <path d="M42 14 C56 30, 64 46, 60 64" stroke="#1e4f3d" stroke-width="3" stroke-linecap="round"/>
+        <path d="M68 28 C82 42, 90 56, 88 72" stroke="#2d6e55" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="36" y1="18" x2="36" y2="46" stroke="#e5c687" stroke-width="1.2"/>
+        <circle cx="36" cy="54" r="8.5" fill="#b8323c" stroke="#f7e1b5" stroke-width="1.2"/>
+        <line x1="72" y1="32" x2="72" y2="64" stroke="#e5c687" stroke-width="1.2"/>
+        <circle cx="72" cy="71" r="7" fill="#d9b26f" stroke="#fff3d6" stroke-width="1.2"/>
+        <circle cx="20" cy="22" r="2.8" fill="#e05a63"/>
+        <circle cx="26" cy="18" r="2.8" fill="#e05a63"/>
+      </svg>`;
+
+    // 1. Màn 1 (Thiệp chào Bước vào cõi Hưu)
+    const thresholdCard = document.querySelector(".threshold-card");
+    if (thresholdCard) {
+      const leftCorner = document.createElement("div");
+      leftCorner.className = "noel-corner-ornament noel-corner-left";
+      leftCorner.innerHTML = cornerSvgHtml;
+
+      const rightCorner = document.createElement("div");
+      rightCorner.className = "noel-corner-ornament noel-corner-right";
+      rightCorner.innerHTML = cornerSvgHtml;
+
+      thresholdCard.prepend(leftCorner, rightCorner);
+
+      const treeWrap = document.createElement("div");
+      treeWrap.className = "noel-tree-wrap";
+      treeWrap.innerHTML = `${treeSvgHtml}<span class="noel-greeting-pill">✦ Mùa Giáng Sinh An Lành ✦</span>`;
+
+      const titleEl = thresholdCard.querySelector(".threshold-title");
+      if (titleEl) thresholdCard.insertBefore(treeWrap, titleEl);
+
+      const quoteEl = thresholdCard.querySelector(".threshold-quote");
+      if (quoteEl) {
+        quoteEl.innerHTML =
+          "“Đêm Giáng Sinh an lành — chạm nhẹ để bước qua cánh cửa tuyết rơi vào giấc mộng đêm nay…”";
+      }
+    }
+
+    // 2. Dây đèn nhấp nháy dưới thanh Header
+    const header = document.querySelector(".site-header");
+    if (header) {
+      const garland = document.createElement("div");
+      garland.className = "noel-garland-bar";
+      const bulbCount = window.innerWidth < 640 ? 14 : 28;
+      for (let i = 0; i < bulbCount; i++) {
+        const bulb = document.createElement("span");
+        bulb.className = "noel-bulb";
+        garland.appendChild(bulb);
+      }
+      header.appendChild(garland);
+    }
+
+    // 3. Giao diện chính (Hero): Cây thông trên tiêu đề & 2 chùm quả châu ở góc
+    const heroSection = document.querySelector(".hero");
+    const heroContent = document.querySelector(".hero-content");
+    if (heroSection) {
+      const leftEl = document.createElement("div");
+      leftEl.className = "hero-noel-corner hero-noel-left";
+      leftEl.innerHTML = cornerSvgHtml;
+
+      const rightEl = document.createElement("div");
+      rightEl.className = "hero-noel-corner hero-noel-right";
+      rightEl.innerHTML = cornerSvgHtml;
+
+      heroSection.append(leftEl, rightEl);
+    }
+    if (heroContent) {
+      const heroTree = document.createElement("div");
+      heroTree.className = "hero-noel-tree";
+      heroTree.innerHTML = treeSvgHtml;
+      const eyebrow = heroContent.querySelector(".eyebrow");
+      if (eyebrow) heroContent.insertBefore(heroTree, eyebrow);
+      else heroContent.prepend(heroTree);
+    }
+
+    // 4. Huy hiệu Giáng Sinh trên Vé Thông Hành
+    const passStamp = document.querySelector(".pass-stamp");
+    if (passStamp) passStamp.textContent = "🎄 NOEL · VÉ MỘNG";
+  })();
