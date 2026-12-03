@@ -1789,7 +1789,15 @@ body.is-threshold-locked {
 .hero-noel-tree {
   display: flex;
   justify-content: center;
-  margin: 0 auto 0.45rem;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto 0.55rem;
+  text-align: center;
+}
+
+.hero-noel-tree svg {
+  display: block;
+  margin-inline: auto;
 }
 
 .noel-star-pulse {
