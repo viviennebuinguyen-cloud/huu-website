@@ -2151,3 +2151,29 @@ body.is-threshold-locked {
     text-shadow: 0 1px 6px rgba(38, 16, 56, 0.85) !important;
   }
 }
+/* Các thẻ Cõi Phòng phía trên (Phòng Vô Định Hướng, Tỉnh Thức...): tự hút màu gốc của từng ảnh, không ép màu tím */
+@media (max-width: 768px) {
+  .realm-card h3 span,
+  .room-card h3 span,
+  .realm-card [class*="badge"],
+  .room-card [class*="badge"],
+  .realm-card [class*="tag"],
+  .room-card [class*="tag"] {
+    background: rgba(12, 22, 38, 0.45) !important;
+    color: rgba(235, 245, 255, 0.92) !important;
+    border: 1px solid rgba(180, 212, 245, 0.35) !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px) saturate(140%);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+  }
+
+  .realm-card button,
+  .room-card button {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: rgba(242, 246, 252, 0.95) !important;
+    border: 1px solid rgba(210, 228, 248, 0.32) !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px) saturate(135%);
+    -webkit-backdrop-filter: blur(8px) saturate(135%);
+  }
+}
