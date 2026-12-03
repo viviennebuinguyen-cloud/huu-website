@@ -386,7 +386,7 @@
     });
     return {
       now,
-      weekday: parts.weekday, // Mon, Tue, Wed, Thu, Fri, Sat, Sun
+      weekday: parts.weekday,
       hour: Number(parts.hour) % 24,
       minute: Number(parts.minute),
       second: Number(parts.second),
@@ -446,7 +446,6 @@
     const testUnlocked = Boolean(CONFIG.SHOW_OWNER_TEST_TOGGLE && ownerTestToggle.checked);
     const open = !strict || inWindow || testUnlocked;
 
-    // Show or hide owner test toggle
     ownerTestToggleWrap.hidden = !(strict && !inWindow && CONFIG.SHOW_OWNER_TEST_TOGGLE);
 
     gateBanner.classList.toggle("is-open", open);
@@ -851,14 +850,13 @@
       const endpoint = (CONFIG.GOOGLE_SCRIPT_URL || "").trim();
       let modeNote = "";
 
-     if (endpoint) {
+      if (endpoint) {
         await fetch(endpoint, {
           method: "POST",
           mode: "no-cors",
           body: new URLSearchParams(payload),
         });
       } else {
-        // Mô phỏng độ trễ nhẹ khi chưa gắn URL Apps Script
         await new Promise((r) => setTimeout(r, 450));
         modeNote =
           " (Bản xem thử cục bộ — dữ liệu chưa gửi lên Google Sheet vì config.js chưa có GOOGLE_SCRIPT_URL.)";
@@ -948,11 +946,12 @@
   });
   form.addEventListener("submit", handleSubmit);
 
-  // --- Welcome Threshold + Randomized Instant Background Music ---
+  // --- Welcome Threshold + Noel Season Music (From Screen 1 through Screen 2+) ---
   function initDreamThresholdAndMusic() {
     const audio = document.getElementById("bgMusic");
     const threshold = document.getElementById("dreamThreshold");
     const enterBtn = document.getElementById("enterHuuBtn");
+
     function isNoelSeasonVN() {
       const parts = {};
       new Intl.DateTimeFormat("en-CA", {
@@ -970,13 +969,15 @@
 
     const inNoel = isNoelSeasonVN();
 
+    const noelTrack = encodeURI("asset/Last Christmas.mp3");
     const tracks = inNoel
-      ? ["asset/Last Christmas.mp3"]
+      ? [noelTrack]
       : Array.isArray(DATA.musicTracks) && DATA.musicTracks.length
       ? DATA.musicTracks
       : ["assets/audio/ambient-dream.aac"];
 
     const STORAGE_KEY = inNoel ? "huu_noel_track_idx" : "huu_last_track_idx";
+
     function readLastTrackIdx() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -997,7 +998,7 @@
     }
 
     function pickInitialTrackIdx() {
-      if (tracks.length <= 1) return 0;
+      if (inNoel || tracks.length <= 1) return 0;
       const lastIdx = readLastTrackIdx();
       if (lastIdx === null) {
         return Math.floor(Math.random() * tracks.length);
@@ -1020,7 +1021,7 @@
     }
 
     function pickNextRandomTrackIdx() {
-      if (tracks.length <= 1) return 0;
+      if (inNoel || tracks.length <= 1) return 0;
       const others = [];
       for (let i = 0; i < tracks.length; i++) {
         if (i !== currentTrackIdx) others.push(i);
@@ -1028,20 +1029,13 @@
       return others[Math.floor(Math.random() * others.length)];
     }
 
-    if (audio) {
-      audio.volume = 0.55;
-      audio.loop = false;
-      audio.muted = false;
-      loadTrack(currentTrackIdx);
-
-      audio.addEventListener("ended", () => {
-        loadTrack(pickNextRandomTrackIdx());
-        playAudioNow();
-      });
-    }
-
     function playAudioNow() {
       if (!audio) return;
+      if (!audio.src) {
+        loadTrack(currentTrackIdx);
+      }
+      audio.muted = false;
+      if (audio.volume === 0) audio.volume = 0.55;
       try {
         const p = audio.play();
         if (p && typeof p.catch === "function") p.catch(() => {});
@@ -1050,18 +1044,40 @@
       }
     }
 
-    // Attempt immediate autoplay in case browser already permits sound
+    if (audio) {
+      audio.volume = 0.55;
+      audio.loop = inNoel;
+      audio.muted = false;
+      loadTrack(currentTrackIdx);
+
+      audio.addEventListener("ended", () => {
+        if (inNoel) {
+          audio.currentTime = 0;
+          playAudioNow();
+          return;
+        }
+        loadTrack(pickNextRandomTrackIdx());
+        playAudioNow();
+      });
+    }
+
+    // Thử phát ngay từ Màn 1 nếu trình duyệt cho phép
     playAudioNow();
+
+    // Kích hoạt nhạc ngay lập tức ở Màn 1 ngay khi có thao tác chạm/gõ đầu tiên
+    function unlockOnFirstScreen1Gesture() {
+      playAudioNow();
+    }
+    document.addEventListener("pointerdown", unlockOnFirstScreen1Gesture, { once: true, passive: true });
+    document.addEventListener("keydown", unlockOnFirstScreen1Gesture, { once: true });
 
     if (!threshold) return;
 
     let entered = false;
     function enterDream() {
+      playAudioNow();
       if (entered) return;
       entered = true;
-
-      // Call play() synchronously inside user gesture so sound starts immediately
-      playAudioNow();
 
       threshold.classList.add("is-leaving");
       document.body.classList.remove("is-threshold-locked");
@@ -1236,234 +1252,232 @@
   initDreamThresholdAndMusic();
   initTypingStardust();
 })();
+
 // --- Hiệu ứng tuyết rơi Giáng Sinh ---
-  (function initNoelSnow() {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
+(function initNoelSnow() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
 
-    const snowCanvas = document.createElement("canvas");
-    snowCanvas.className = "noel-snow-canvas";
-    document.body.appendChild(snowCanvas);
+  const snowCanvas = document.createElement("canvas");
+  snowCanvas.className = "noel-snow-canvas";
+  document.body.appendChild(snowCanvas);
 
-    const ctx = snowCanvas.getContext("2d");
-    if (!ctx) return;
+  const ctx = snowCanvas.getContext("2d");
+  if (!ctx) return;
 
-    let w = (snowCanvas.width = window.innerWidth);
-    let h = (snowCanvas.height = window.innerHeight);
-    window.addEventListener("resize", () => {
-      w = snowCanvas.width = window.innerWidth;
-      h = snowCanvas.height = window.innerHeight;
-    });
+  let w = (snowCanvas.width = window.innerWidth);
+  let h = (snowCanvas.height = window.innerHeight);
+  window.addEventListener("resize", () => {
+    w = snowCanvas.width = window.innerWidth;
+    h = snowCanvas.height = window.innerHeight;
+  });
 
-    const flakeCount = w < 640 ? 32 : 55;
-    const flakes = Array.from({ length: flakeCount }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 0.9 + Math.random() * 2.2,
-      vy: 0.35 + Math.random() * 0.75,
-      vx: (Math.random() - 0.5) * 0.35,
-      sway: Math.random() * Math.PI * 2,
-      alpha: 0.25 + Math.random() * 0.5,
-    }));
+  const flakeCount = w < 640 ? 32 : 55;
+  const flakes = Array.from({ length: flakeCount }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: 0.9 + Math.random() * 2.2,
+    vy: 0.35 + Math.random() * 0.75,
+    vx: (Math.random() - 0.5) * 0.35,
+    sway: Math.random() * Math.PI * 2,
+    alpha: 0.25 + Math.random() * 0.5,
+  }));
 
-    function drawSnow() {
-      ctx.clearRect(0, 0, w, h);
-      for (const f of flakes) {
-        f.sway += 0.015;
-        f.y += f.vy;
-        f.x += f.vx + Math.sin(f.sway) * 0.25;
+  function drawSnow() {
+    ctx.clearRect(0, 0, w, h);
+    for (const f of flakes) {
+      f.sway += 0.015;
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(f.sway) * 0.25;
 
-        if (f.y > h + 6) {
-          f.y = -6;
-          f.x = Math.random() * w;
-        }
-        if (f.x > w + 6) f.x = -6;
-        if (f.x < -6) f.x = w + 6;
-
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 250, 240, ${f.alpha})`;
-        ctx.fill();
+      if (f.y > h + 6) {
+        f.y = -6;
+        f.x = Math.random() * w;
       }
-      requestAnimationFrame(drawSnow);
+      if (f.x > w + 6) f.x = -6;
+      if (f.x < -6) f.x = w + 6;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 250, 240, ${f.alpha})`;
+      ctx.fill();
     }
-    drawSnow();
-  })();
+    requestAnimationFrame(drawSnow);
+  }
+  drawSnow();
+})();
+
 // --- Trang trí Giáng Sinh: Màn 1 tinh gọn (2026) + Màn 2 & Thẻ đơn sống động ---
-  (function initAllNoelDecorations() {
-    function createRibbonSilkTreeHtml() {
-      return `
-      <div class="noel-divider-row">
-        <span class="noel-line-left"></span>
-        <div class="noel-glow-tree-box">
-          <img src="./noel-tree.jpg" alt="Cây thông Noel" class="noel-real-tree-img" />
-        </div>
-        <span class="noel-line-right"></span>
-      </div>`;
+(function initAllNoelDecorations() {
+  function createRibbonSilkTreeHtml() {
+    return `
+    <div class="noel-divider-row">
+      <span class="noel-line-left"></span>
+      <div class="noel-glow-tree-box">
+        <img src="./noel-tree.jpg" alt="Cây thông Noel" class="noel-real-tree-img" />
+      </div>
+      <span class="noel-line-right"></span>
+    </div>`;
+  }
+
+  function createSantaSleighHtml() {
+    return `
+    <div class="noel-santa-track">
+      <div class="noel-santa-sleigh">
+        <svg width="185" height="52" viewBox="0 0 210 58" fill="none">
+          <circle class="noel-trail-1" cx="10" cy="38" r="2.2" fill="#fff7d6"/>
+          <circle class="noel-trail-2" cx="24" cy="33" r="1.6" fill="#ffe6a3"/>
+          <circle class="noel-trail-3" cx="36" cy="40" r="2.4" fill="#fff7d6"/>
+          <circle class="noel-trail-1" cx="48" cy="35" r="1.5" fill="#ffd97d"/>
+          <path d="M8 38 Q32 42 56 36" stroke="#ffe6a3" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="2 3"/>
+          <path d="M54 41 Q82 44 98 36" stroke="#ffe6a3" stroke-width="2" stroke-linecap="round"/>
+          <path d="M62 40 L65 35 M84 40 L87 35" stroke="#ffe6a3" stroke-width="1.5"/>
+          <path d="M58 35 L90 35 L94 25 L66 25 L58 35 Z" fill="#c99b42" fill-opacity="0.55" stroke="#fff0c2" stroke-width="1.3"/>
+          <circle cx="64" cy="23" r="4.5" fill="#d94848" stroke="#ffe6a3" stroke-width="0.8"/>
+          <circle cx="76" cy="20" r="4.8" fill="#fff3d6"/>
+          <path d="M71 17 L77 11 L82 17 Z" fill="#e04343"/>
+          <circle cx="77" cy="10.5" r="1.5" fill="#ffffff"/>
+          <path d="M93 28 Q118 31 140 25" stroke="#ffe8ad" stroke-width="1" stroke-dasharray="2 2"/>
+          <g class="noel-reindeer-gallop">
+            <path d="M138 29 L150 29 L155 21 L160 23 M140 29 L136 38 M149 29 L153 38 M154 21 L151 14 M156 21 L160 15"
+              stroke="#ffe8ad" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g class="noel-reindeer-gallop-lead">
+            <path d="M168 25 L181 25 L186 17 L192 19 M170 25 L166 34 M180 25 L184 34 M185 17 L182 10 M187 17 L191 11"
+              stroke="#fff7de" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="noel-rudolf-nose" cx="193" cy="19" r="2.6" fill="#ff4d4d"/>
+          </g>
+        </svg>
+      </div>
+    </div>`;
+  }
+
+  function createCornerGarlandSvg(side, uid) {
+    const flip = side === "right" ? 'style="transform: scaleX(-1);"' : "";
+    return `
+    <svg class="noel-corner-ornament noel-corner-${side}" ${flip} width="92" height="92" viewBox="0 0 100 100" fill="none">
+      <defs>
+        <linearGradient id="stocking-red-${side}-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e34b4b"/>
+          <stop offset="100%" stop-color="#7a161b"/>
+        </linearGradient>
+      </defs>
+      <path d="M4 6 Q42 8 86 4" stroke="#2d5a42" stroke-width="5" stroke-linecap="round"/>
+      <path d="M6 4 Q8 40 4 84" stroke="#2d5a42" stroke-width="5" stroke-linecap="round"/>
+      <path d="M12 10 Q44 16 74 10" stroke="#4f8c6b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 4"/>
+      <path d="M10 14 Q16 42 10 72" stroke="#4f8c6b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 4"/>
+      <circle cx="24" cy="14" r="3.2" fill="#e04848"/>
+      <circle class="noel-bauble-1" cx="31" cy="16" r="2.8" fill="#ffe6a3"/>
+      <circle cx="15" cy="26" r="3.2" fill="#e04848"/>
+      <g class="noel-swing-slow" transform="translate(56, 10) rotate(16)">
+        <path d="M6 26 L6 8 A5 5 0 0 1 16 8 L16 11" stroke="#fff8eb" stroke-width="4" stroke-linecap="round"/>
+        <path d="M6 26 L6 8 A5 5 0 0 1 16 8 L16 11" stroke="#d13838" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 4"/>
+      </g>
+      <g class="noel-swing-item" transform="translate(23, 15)">
+        <path d="M8 6 L20 6 L20 22 C20 27, 27 27, 27 32 C27 36, 22 38, 16 38 L10 38 C6 38, 5 33, 8 29 L8 6 Z"
+          fill="url(#stocking-red-${side}-${uid})" stroke="#f7e1b5" stroke-width="0.9"/>
+        <rect x="6" y="4" width="16" height="6" rx="2" fill="#fff8eb" stroke="#d4a64a" stroke-width="0.8"/>
+        <circle cx="14" cy="21" r="1.6" fill="#ffe6a3"/>
+      </g>
+    </svg>`;
+  }
+
+  function decorateCardWithNoel(cardEl, uid) {
+    if (!cardEl || cardEl.dataset.noelDecorated) return;
+    cardEl.dataset.noelDecorated = "1";
+    cardEl.classList.add("noel-festive-card");
+    cardEl.insertAdjacentHTML("beforeend", createCornerGarlandSvg("left", uid));
+    cardEl.insertAdjacentHTML("beforeend", createCornerGarlandSvg("right", uid));
+  }
+
+  // 1. MÀN 1
+  const dreamThreshold = document.querySelector(".dream-threshold");
+  if (dreamThreshold) {
+    dreamThreshold.insertAdjacentHTML("afterbegin", createSantaSleighHtml());
+  }
+
+  const thresholdCard = document.querySelector(".threshold-card");
+  if (thresholdCard) {
+    const topLabel = thresholdCard.querySelector(".threshold-label, .eyebrow");
+    if (topLabel) {
+      topLabel.innerHTML =
+        '<span class="noel-year-greeting">MỪNG GIÁNG SINH AN LÀNH 2026</span>TRẠM DỪNG CHÂN GIỮA THỰC VÀ MỘNG';
     }
 
-    // SVG cỗ xe tuần lộc Ông già Noel bay lướt kèm bụi sao
-    function createSantaSleighHtml() {
-      return `
-      <div class="noel-santa-track">
-        <div class="noel-santa-sleigh">
-          <svg width="185" height="52" viewBox="0 0 210 58" fill="none">
-            <circle class="noel-trail-1" cx="10" cy="38" r="2.2" fill="#fff7d6"/>
-            <circle class="noel-trail-2" cx="24" cy="33" r="1.6" fill="#ffe6a3"/>
-            <circle class="noel-trail-3" cx="36" cy="40" r="2.4" fill="#fff7d6"/>
-            <circle class="noel-trail-1" cx="48" cy="35" r="1.5" fill="#ffd97d"/>
-            <path d="M8 38 Q32 42 56 36" stroke="#ffe6a3" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="2 3"/>
-            <path d="M54 41 Q82 44 98 36" stroke="#ffe6a3" stroke-width="2" stroke-linecap="round"/>
-            <path d="M62 40 L65 35 M84 40 L87 35" stroke="#ffe6a3" stroke-width="1.5"/>
-            <path d="M58 35 L90 35 L94 25 L66 25 L58 35 Z" fill="#c99b42" fill-opacity="0.55" stroke="#fff0c2" stroke-width="1.3"/>
-            <circle cx="64" cy="23" r="4.5" fill="#d94848" stroke="#ffe6a3" stroke-width="0.8"/>
-            <circle cx="76" cy="20" r="4.8" fill="#fff3d6"/>
-            <path d="M71 17 L77 11 L82 17 Z" fill="#e04343"/>
-            <circle cx="77" cy="10.5" r="1.5" fill="#ffffff"/>
-            <path d="M93 28 Q118 31 140 25" stroke="#ffe8ad" stroke-width="1" stroke-dasharray="2 2"/>
-            <g class="noel-reindeer-gallop">
-              <path d="M138 29 L150 29 L155 21 L160 23 M140 29 L136 38 M149 29 L153 38 M154 21 L151 14 M156 21 L160 15"
-                stroke="#ffe8ad" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </g>
-            <g class="noel-reindeer-gallop-lead">
-              <path d="M168 25 L181 25 L186 17 L192 19 M170 25 L166 34 M180 25 L184 34 M185 17 L182 10 M187 17 L191 11"
-                stroke="#fff7de" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle class="noel-rudolf-nose" cx="193" cy="19" r="2.6" fill="#ff4d4d"/>
-            </g>
-          </svg>
-        </div>
-      </div>`;
+    const titleEl = thresholdCard.querySelector(".threshold-title");
+    if (titleEl) {
+      const treeDivider = document.createElement("div");
+      treeDivider.className = "noel-m1-tree-holder";
+      treeDivider.innerHTML = createRibbonSilkTreeHtml();
+      titleEl.insertAdjacentElement("afterend", treeDivider);
+    }
+  }
+
+  // 2. MÀN 2
+  const heroContent = document.querySelector(".hero-content");
+  if (heroContent) {
+    heroContent.insertAdjacentHTML("afterbegin", createSantaSleighHtml());
+
+    const heroEyebrow = heroContent.querySelector(".eyebrow, .hero-eyebrow");
+    if (heroEyebrow) {
+      heroEyebrow.innerHTML =
+        '<span class="noel-year-greeting">MỪNG GIÁNG SINH AN LÀNH 2026</span>' + heroEyebrow.textContent;
     }
 
-    // SVG phụ kiện góc trên cho Màn 2 & Thẻ đơn: Cành thông, Tất Noel đung đưa & Kẹo gậy
-    function createCornerGarlandSvg(side, uid) {
-      const flip = side === "right" ? 'style="transform: scaleX(-1);"' : "";
-      return `
-      <svg class="noel-corner-ornament noel-corner-${side}" ${flip} width="92" height="92" viewBox="0 0 100 100" fill="none">
-        <defs>
-          <linearGradient id="stocking-red-${side}-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e34b4b"/>
-            <stop offset="100%" stop-color="#7a161b"/>
-          </linearGradient>
-        </defs>
-        <path d="M4 6 Q42 8 86 4" stroke="#2d5a42" stroke-width="5" stroke-linecap="round"/>
-        <path d="M6 4 Q8 40 4 84" stroke="#2d5a42" stroke-width="5" stroke-linecap="round"/>
-        <path d="M12 10 Q44 16 74 10" stroke="#4f8c6b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 4"/>
-        <path d="M10 14 Q16 42 10 72" stroke="#4f8c6b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 4"/>
-        <circle cx="24" cy="14" r="3.2" fill="#e04848"/>
-        <circle class="noel-bauble-1" cx="31" cy="16" r="2.8" fill="#ffe6a3"/>
-        <circle cx="15" cy="26" r="3.2" fill="#e04848"/>
-        <g class="noel-swing-slow" transform="translate(56, 10) rotate(16)">
-          <path d="M6 26 L6 8 A5 5 0 0 1 16 8 L16 11" stroke="#fff8eb" stroke-width="4" stroke-linecap="round"/>
-          <path d="M6 26 L6 8 A5 5 0 0 1 16 8 L16 11" stroke="#d13838" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 4"/>
-        </g>
-        <g class="noel-swing-item" transform="translate(23, 15)">
-          <path d="M8 6 L20 6 L20 22 C20 27, 27 27, 27 32 C27 36, 22 38, 16 38 L10 38 C6 38, 5 33, 8 29 L8 6 Z"
-            fill="url(#stocking-red-${side}-${uid})" stroke="#f7e1b5" stroke-width="0.9"/>
-          <rect x="6" y="4" width="16" height="6" rx="2" fill="#fff8eb" stroke="#d4a64a" stroke-width="0.8"/>
-          <circle cx="14" cy="21" r="1.6" fill="#ffe6a3"/>
-        </g>
-      </svg>`;
+    const heroTitle = heroContent.querySelector("h1, .hero-title");
+    if (heroTitle) {
+      const heroDivider = document.createElement("div");
+      heroDivider.className = "noel-hero-tree-holder";
+      heroDivider.innerHTML = createRibbonSilkTreeHtml();
+      heroTitle.insertAdjacentElement("afterend", heroDivider);
     }
+  }
 
-    // Hàm gắn trang trí góc + viền ánh kim Noel cho các thẻ ở Màn 2
-    function decorateCardWithNoel(cardEl, uid) {
-      if (!cardEl || cardEl.dataset.noelDecorated) return;
-      cardEl.dataset.noelDecorated = "1";
-      cardEl.classList.add("noel-festive-card");
-      cardEl.insertAdjacentHTML("beforeend", createCornerGarlandSvg("left", uid));
-      cardEl.insertAdjacentHTML("beforeend", createCornerGarlandSvg("right", uid));
+  // 3. MÀN 2: Trang trí hiệu ứng Giáng Sinh cho Thẻ điền đơn & Thẻ đơn đã xác nhận gửi
+  const formContainers = document.querySelectorAll(
+    "form, .booking-card, .order-card, .form-card, .reservation-card, .card"
+  );
+  formContainers.forEach((el, idx) => {
+    const isOrderForm = el.querySelector("input, select, textarea") !== null;
+    const isConfirmOrPass =
+      el.matches(".pass-card, .ticket-card, .confirm-card, .receipt-card, .order-success, .booking-success") ||
+      el.querySelector(".pass-stamp, .pass-code, .confirm-badge, .success-icon") !== null;
+
+    if (isOrderForm || isConfirmOrPass) {
+      const targetCard = el.closest(".card, .glass-card, .panel, section > div") || el;
+      decorateCardWithNoel(targetCard, "card-" + idx);
     }
+  });
 
-    // 1. MÀN 1: Giữ nguyên Santa bay + Cây thông + Dòng "MỪNG GIÁNG SINH AN LÀNH 2026" (KHÔNG gắn tất góc)
-    const dreamThreshold = document.querySelector(".dream-threshold");
-    if (dreamThreshold) {
-      dreamThreshold.insertAdjacentHTML("afterbegin", createSantaSleighHtml());
+  const observer = new MutationObserver(() => {
+    document
+      .querySelectorAll(
+        ".confirm-card, .receipt-card, .order-success, .booking-success, .pass-card, [class*='confirm'], [class*='success'], [class*='receipt']"
+      )
+      .forEach((el, idx) => {
+        if (el.offsetHeight > 80 && !el.closest(".dream-threshold")) {
+          decorateCardWithNoel(el, "dyn-" + idx);
+        }
+      });
+  });
+  observer.observe(document.body, { childList: true, subtree: true, attributes: true });
+
+  // Chỉ gắn hiệu ứng hồng tím hoàng hôn cho đúng 2 thẻ ảnh Phòng Chuyện & Phòng TXTM
+  document.querySelectorAll(".mode-card").forEach((card) => {
+    const title = card.querySelector("h4");
+    if (title && (title.textContent.includes("Phòng Chuyện") || title.textContent.includes("Phòng TXTM"))) {
+      card.classList.add("noel-twilight-card");
     }
+  });
 
-    const thresholdCard = document.querySelector(".threshold-card");
-    if (thresholdCard) {
-      const topLabel = thresholdCard.querySelector(".threshold-label, .eyebrow");
-      if (topLabel) {
-        topLabel.innerHTML =
-          '<span class="noel-year-greeting">MỪNG GIÁNG SINH AN LÀNH 2026</span>TRẠM DỪNG CHÂN GIỮA THỰC VÀ MỘNG';
-      }
-
-      const titleEl = thresholdCard.querySelector(".threshold-title");
-      if (titleEl) {
-        const treeDivider = document.createElement("div");
-        treeDivider.className = "noel-m1-tree-holder";
-        treeDivider.innerHTML = createRibbonSilkTreeHtml();
-        titleEl.insertAdjacentElement("afterend", treeDivider);
-      }
-    }
-
-    // 2. MÀN 2 (Giao diện chính): Santa bay + Cây thông + Dòng chào 2026
-    const heroContent = document.querySelector(".hero-content");
-    if (heroContent) {
-      heroContent.insertAdjacentHTML("afterbegin", createSantaSleighHtml());
-
-      const heroEyebrow = heroContent.querySelector(".eyebrow, .hero-eyebrow");
-      if (heroEyebrow) {
-        heroEyebrow.innerHTML =
-          '<span class="noel-year-greeting">MỪNG GIÁNG SINH AN LÀNH 2026</span>' + heroEyebrow.textContent;
-      }
-
-      const heroTitle = heroContent.querySelector("h1, .hero-title");
-      if (heroTitle) {
-        const heroDivider = document.createElement("div");
-        heroDivider.className = "noel-hero-tree-holder";
-        heroDivider.innerHTML = createRibbonSilkTreeHtml();
-        heroTitle.insertAdjacentElement("afterend", heroDivider);
-      }
-    }
-
-    // 3. MÀN 2: Trang trí hiệu ứng Giáng Sinh cho Thẻ điền đơn & Thẻ đơn đã xác nhận gửi
-    // Quét tự động các khung chứa form đặt đơn và khung xác nhận/vé thông hành
-    const formContainers = document.querySelectorAll(
-      "form, .booking-card, .order-card, .form-card, .reservation-card, .card"
-    );
-    formContainers.forEach((el, idx) => {
-      // Chỉ gắn lên thẻ điền đơn (có ô input/select/textarea) hoặc thẻ xác nhận đơn / vé
-      const isOrderForm = el.querySelector("input, select, textarea") !== null;
-      const isConfirmOrPass =
-        el.matches(".pass-card, .ticket-card, .confirm-card, .receipt-card, .order-success, .booking-success") ||
-        el.querySelector(".pass-stamp, .pass-code, .confirm-badge, .success-icon") !== null;
-
-      if (isOrderForm || isConfirmOrPass) {
-        const targetCard = el.closest(".card, .glass-card, .panel, section > div") || el;
-        decorateCardWithNoel(targetCard, "card-" + idx);
-      }
-    });
-
-    // Theo dõi thêm trường hợp thẻ "Đơn đã xác nhận gửi" hiện ra động sau khi bấm nút Gửi
-    const observer = new MutationObserver(() => {
-      document
-        .querySelectorAll(
-          ".confirm-card, .receipt-card, .order-success, .booking-success, .pass-card, [class*='confirm'], [class*='success'], [class*='receipt']"
-        )
-        .forEach((el, idx) => {
-          if (el.offsetHeight > 80 && !el.closest(".dream-threshold")) {
-            decorateCardWithNoel(el, "dyn-" + idx);
-          }
-        });
-    });
-    observer.observe(document.body, { childList: true, subtree: true, attributes: true });
-// Chỉ gắn hiệu ứng hồng tím hoàng hôn cho đúng 2 thẻ ảnh Phòng Chuyện & Phòng TXTM
-    document.querySelectorAll(".mode-card").forEach((card) => {
-      const title = card.querySelector("h4");
-      if (title && (title.textContent.includes("Phòng Chuyện") || title.textContent.includes("Phòng TXTM"))) {
-        card.classList.add("noel-twilight-card");
-      }
-    });
-    // Huy hiệu Giáng Sinh trên Vé Thông Hành
-    const passStamp = document.querySelector(".pass-stamp");
-   if (passStamp) {
-  passStamp.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="vertical-align:-2px;margin-right:4px;">
-    <path d="M4 17 C5 10, 11 5, 18 7 L20 11 C17 11, 15 13, 15 17 Z" fill="#d94848" stroke="#f7e1b5" stroke-width="1.2"/>
-    <rect x="3" y="16.5" width="13" height="3.5" rx="1.7" fill="#fff8eb" stroke="#d4a64a" stroke-width="0.9"/>
-    <circle cx="20.5" cy="11.5" r="2.1" fill="#fff8eb" stroke="#d4a64a" stroke-width="0.9"/>
-  </svg>NOEL 2026 - VÉ THÔNG HÀNH`;
-}
-  })();
+  // Huy hiệu Giáng Sinh trên Vé Thông Hành
+  const passStamp = document.querySelector(".pass-stamp");
+  if (passStamp) {
+    passStamp.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="vertical-align:-2px;margin-right:4px;">
+      <path d="M4 17 C5 10, 11 5, 18 7 L20 11 C17 11, 15 13, 15 17 Z" fill="#d94848" stroke="#f7e1b5" stroke-width="1.2"/>
+      <rect x="3" y="16.5" width="13" height="3.5" rx="1.7" fill="#fff8eb" stroke="#d4a64a" stroke-width="0.9"/>
+      <circle cx="20.5" cy="11.5" r="2.1" fill="#fff8eb" stroke="#d4a64a" stroke-width="0.9"/>
+    </svg>NOEL 2026 - VÉ THÔNG HÀNH`;
+  }
+})();
