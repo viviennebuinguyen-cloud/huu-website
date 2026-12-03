@@ -880,19 +880,19 @@
 
     const summaryEl = document.getElementById("successSummaryText");
     summaryEl.textContent =
-      `Hưu đã tiếp nhận Vé thông hành của ${payload.SolName}. Hẹn bạn vào Thứ Bảy, Hưu sẽ nhắn tin trả đơn qua Facebook bạn đã để lại.` +
+      `Hưu đã tiếp nhận Vé thông hành của ${payload.anamName}. Hẹn bạn vào Thứ Bảy, Hưu sẽ nhắn tin trả đơn qua Facebook bạn đã để lại.` +
       (modeNote || "");
 
     successMetaBox.innerHTML = "";
     const rows = [
-      ["Sol", payload.SolName],
+      ["Sol", payload.anamName],
       ["Facebook", payload.facebookLink],
       ["Khung giờ", `${payload.startTime} ⟶ ${payload.endTime} (${payload.durationLabel})`],
       ["Cõi phòng", payload.awakeMode !== "-" ? `${payload.roomType} (${payload.awakeMode})` : payload.roomType],
       ["Hình thức", payload.conversationMode],
       ["Ngôn ngữ", payload.language],
       ["Cường độ HĐA", payload.hdaIntensity],
-      ["Luna", payload.LunaChoice],
+      ["Luna", payload.caraChoice],
     ];
     rows.forEach(([k, val]) => {
       const line = document.createElement("div");
