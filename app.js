@@ -1271,164 +1271,153 @@
     }
     drawSnow();
   })();
-// --- Trang trí Cây thông Noel 3D (Màn 1 + Giao diện chính) ---
+// --- Trang trí Cây thông Noel phát sáng & Hộp quà (Bố cục chuẩn mẫu) ---
   (function initAllNoelDecorations() {
-    function create3DTreeSvg(uid) {
+    function createGlowingTreeHtml(uid) {
       return `
-      <svg class="noel-3d-tree-svg" width="118" height="138" viewBox="0 0 160 185" fill="none">
-        <defs>
-          <!-- Hào quang ấm phía sau cây -->
-          <radialGradient id="aura-${uid}" cx="50%" cy="48%" r="50%">
-            <stop offset="0%" stop-color="#f7d794" stop-opacity="0.34"/>
-            <stop offset="55%" stop-color="#2c6e54" stop-opacity="0.14"/>
-            <stop offset="100%" stop-color="#060a09" stop-opacity="0"/>
-          </radialGradient>
+      <div class="noel-divider-row">
+        <span class="noel-line-left"></span>
+        <div class="noel-glow-tree-box">
+          <svg width="132" height="122" viewBox="0 0 180 165" fill="none" style="display:block;margin:0 auto;">
+            <defs>
+              <!-- Hào quang vàng ấm lan tỏa phía sau cây -->
+              <radialGradient id="tree-aura-${uid}" cx="50%" cy="55%" r="50%">
+                <stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.52"/>
+                <stop offset="45%" stop-color="#d49b45" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#090f0d" stop-opacity="0"/>
+              </radialGradient>
 
-          <!-- Khối tán lá thông 3D (sáng bên trái, tối đổ bóng bên phải) -->
-          <linearGradient id="pine-top-${uid}" x1="25%" y1="15%" x2="85%" y2="90%">
-            <stop offset="0%" stop-color="#3a8b6c"/>
-            <stop offset="48%" stop-color="#1d5641"/>
-            <stop offset="100%" stop-color="#0b261c"/>
-          </linearGradient>
-          <linearGradient id="pine-mid-${uid}" x1="20%" y1="15%" x2="88%" y2="90%">
-            <stop offset="0%" stop-color="#327d60"/>
-            <stop offset="50%" stop-color="#174937"/>
-            <stop offset="100%" stop-color="#091f17"/>
-          </linearGradient>
-          <linearGradient id="pine-bot-${uid}" x1="18%" y1="15%" x2="90%" y2="92%">
-            <stop offset="0%" stop-color="#2a6e54"/>
-            <stop offset="52%" stop-color="#123d2e"/>
-            <stop offset="100%" stop-color="#071913"/>
-          </linearGradient>
+              <!-- Tuyết phủ dưới chân cây -->
+              <radialGradient id="snow-mound-${uid}" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff8e8" stop-opacity="0.9"/>
+                <stop offset="65%" stop-color="#cbbba0" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#090f0d" stop-opacity="0"/>
+              </radialGradient>
 
-          <!-- Khối thân gỗ 3D -->
-          <linearGradient id="trunk-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#7a5136"/>
-            <stop offset="45%" stop-color="#4e311e"/>
-            <stop offset="100%" stop-color="#26160c"/>
-          </linearGradient>
+              <!-- Tán cây thông ánh vàng kim ấm áp -->
+              <linearGradient id="pine-gold-${uid}" x1="25%" y1="10%" x2="85%" y2="95%">
+                <stop offset="0%" stop-color="#587a52"/>
+                <stop offset="45%" stop-color="#2c4732"/>
+                <stop offset="100%" stop-color="#112117"/>
+              </linearGradient>
 
-          <!-- Khối cầu quả châu đỏ 3D -->
-          <radialGradient id="bauble-red-${uid}" cx="32%" cy="28%" r="70%">
-            <stop offset="0%" stop-color="#ff9ea5"/>
-            <stop offset="28%" stop-color="#d93843"/>
-            <stop offset="78%" stop-color="#7a141c"/>
-            <stop offset="100%" stop-color="#42080d"/>
-          </radialGradient>
+              <!-- Hộp quà đỏ & vàng -->
+              <linearGradient id="gift-red-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e3565e"/>
+                <stop offset="100%" stop-color="#7d1920"/>
+              </linearGradient>
+              <linearGradient id="gift-gold-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f7dca1"/>
+                <stop offset="100%" stop-color="#9c722c"/>
+              </linearGradient>
 
-          <!-- Khối cầu quả châu vàng champagne 3D -->
-          <radialGradient id="bauble-gold-${uid}" cx="32%" cy="28%" r="70%">
-            <stop offset="0%" stop-color="#fff8e6"/>
-            <stop offset="32%" stop-color="#edd08e"/>
-            <stop offset="78%" stop-color="#9e7634"/>
-            <stop offset="100%" stop-color="#573d14"/>
-          </radialGradient>
+              <filter id="warm-glow-${uid}" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
 
-          <!-- Ánh vàng ngôi sao đỉnh cây -->
-          <radialGradient id="star-glow-${uid}" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fffbe8"/>
-            <stop offset="45%" stop-color="#f5d284"/>
-            <stop offset="100%" stop-color="#b88835"/>
-          </radialGradient>
+            <!-- Quầng hào quang sau cây & nền tuyết dưới chân -->
+            <circle cx="90" cy="86" r="78" fill="url(#tree-aura-${uid})"/>
+            <ellipse cx="90" cy="153" rx="68" ry="10" fill="url(#snow-mound-${uid})"/>
 
-          <!-- Đổ bóng giữa các tầng lá -->
-          <filter id="tier-shadow-${uid}" x="-15%" y="-10%" width="130%" height="135%">
-            <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#020806" flood-opacity="0.65"/>
-          </filter>
-        </defs>
+            <!-- Tán cây thông nhiều tầng rậm rạp -->
+            <path d="M90 88 C68 108, 42 126, 26 140 C40 144, 52 141, 63 145 C78 150, 102 150, 117 145 C128 141, 140 144, 154 140 C138 126, 112 108, 90 88 Z"
+              fill="url(#pine-gold-${uid})" stroke="#e5c687" stroke-width="0.6" stroke-opacity="0.45"/>
+            <path d="M90 65 C71 84, 49 101, 35 114 C48 118, 59 115, 69 119 C81 123, 99 123, 111 119 C121 115, 132 118, 145 114 C131 101, 109 84, 90 65 Z"
+              fill="url(#pine-gold-${uid})" stroke="#e5c687" stroke-width="0.6" stroke-opacity="0.5"/>
+            <path d="M90 43 C74 60, 56 75, 44 87 C55 91, 65 88, 74 91 C83 94, 97 94, 106 91 C115 88, 125 91, 136 87 C124 75, 106 60, 90 43 Z"
+              fill="url(#pine-gold-${uid})" stroke="#e5c687" stroke-width="0.6" stroke-opacity="0.55"/>
+            <path d="M90 23 C78 37, 65 49, 55 59 C65 62, 73 60, 80 62 C86 64, 94 64, 100 62 C107 60, 115 62, 125 59 C115 49, 102 37, 90 23 Z"
+              fill="url(#pine-gold-${uid})" stroke="#e5c687" stroke-width="0.6" stroke-opacity="0.6"/>
 
-        <!-- Quầng sáng nền & bóng đổ dưới chân cây -->
-        <circle cx="80" cy="92" r="76" fill="url(#aura-${uid})"/>
-        <ellipse cx="80" cy="166" rx="44" ry="8" fill="#020504" opacity="0.72"/>
+            <!-- Dây đèn vàng quấn quanh cây -->
+            <path d="M64 56 Q90 67 115 57" stroke="#ffe8a8" stroke-width="1.6" stroke-linecap="round" fill="none" filter="url(#warm-glow-${uid})"/>
+            <path d="M52 83 Q90 97 128 84" stroke="#ffe8a8" stroke-width="1.8" stroke-linecap="round" fill="none" filter="url(#warm-glow-${uid})"/>
+            <path d="M41 110 Q90 127 139 111" stroke="#ffe8a8" stroke-width="2" stroke-linecap="round" fill="none" filter="url(#warm-glow-${uid})"/>
+            <path d="M32 136 Q90 151 148 137" stroke="#ffe8a8" stroke-width="1.8" stroke-linecap="round" fill="none" filter="url(#warm-glow-${uid})"/>
 
-        <!-- Thân cây 3D -->
-        <path d="M71 142 L89 142 L92 165 C84 168, 76 168, 68 165 Z" fill="url(#trunk-${uid})"/>
+            <!-- Đốm đèn vàng li ti tỏa sáng trên tán cây -->
+            <g filter="url(#warm-glow-${uid})">
+              <circle class="noel-bauble-1" cx="82" cy="42" r="2.2" fill="#fff7d6"/>
+              <circle class="noel-bauble-2" cx="98" cy="48" r="2" fill="#ffd97d"/>
+              <circle class="noel-bauble-1" cx="68" cy="70" r="2.4" fill="#fff7d6"/>
+              <circle class="noel-bauble-2" cx="92" cy="74" r="2.5" fill="#ffd97d"/>
+              <circle class="noel-bauble-1" cx="112" cy="71" r="2.2" fill="#fff7d6"/>
+              <circle class="noel-bauble-2" cx="56" cy="99" r="2.6" fill="#ffd97d"/>
+              <circle class="noel-bauble-1" cx="83" cy="102" r="2.5" fill="#fff7d6"/>
+              <circle class="noel-bauble-2" cx="107" cy="98" r="2.6" fill="#ffd97d"/>
+              <circle class="noel-bauble-1" cx="126" cy="101" r="2.2" fill="#fff7d6"/>
+              <circle class="noel-bauble-2" cx="46" cy="128" r="2.6" fill="#fff7d6"/>
+              <circle class="noel-bauble-1" cx="74" cy="131" r="2.7" fill="#ffd97d"/>
+              <circle class="noel-bauble-2" cx="102" cy="129" r="2.6" fill="#fff7d6"/>
+              <circle class="noel-bauble-1" cx="132" cy="127" r="2.5" fill="#ffd97d"/>
+            </g>
 
-        <!-- Tầng lá 4 (Đáy) -->
-        <path filter="url(#tier-shadow-${uid})"
-          d="M80 96 C62 114, 38 130, 22 141 C34 146, 46 144, 55 148 C68 153, 92 153, 105 148 C114 144, 126 146, 138 141 C122 130, 98 114, 80 96 Z"
-          fill="url(#pine-bot-${uid})"/>
+            <!-- Những hộp quà dưới gốc cây -->
+            <!-- Hộp quà trái -->
+            <rect x="44" y="139" width="16" height="14" rx="1.5" fill="url(#gift-red-${uid})" stroke="#f7e1b5" stroke-width="0.6"/>
+            <line x1="52" y1="139" x2="52" y2="153" stroke="#f7e1b5" stroke-width="1.4"/>
+            <line x1="44" y1="145" x2="60" y2="145" stroke="#f7e1b5" stroke-width="1.4"/>
 
-        <!-- Tầng lá 3 -->
-        <path filter="url(#tier-shadow-${uid})"
-          d="M80 72 C64 89, 44 103, 30 113 C41 118, 51 116, 60 120 C71 124, 89 124, 100 120 C109 116, 119 118, 130 113 C116 103, 96 89, 80 72 Z"
-          fill="url(#pine-mid-${uid})"/>
+            <rect x="62" y="142" width="13" height="11" rx="1.5" fill="url(#gift-gold-${uid})" stroke="#fff3d6" stroke-width="0.6"/>
+            <line x1="68.5" y1="142" x2="68.5" y2="153" stroke="#9e262f" stroke-width="1.3"/>
 
-        <!-- Tầng lá 2 -->
-        <path filter="url(#tier-shadow-${uid})"
-          d="M80 49 C66 64, 51 77, 39 86 C49 90, 58 89, 65 92 C74 95, 86 95, 95 92 C102 89, 111 90, 121 86 C109 77, 94 64, 80 49 Z"
-          fill="url(#pine-top-${uid})"/>
+            <!-- Hộp quà phải -->
+            <rect x="106" y="141" width="14" height="12" rx="1.5" fill="url(#gift-gold-${uid})" stroke="#fff3d6" stroke-width="0.6"/>
+            <line x1="113" y1="141" x2="113" y2="153" stroke="#9e262f" stroke-width="1.3"/>
 
-        <!-- Tầng lá 1 (Ngọn) -->
-        <path filter="url(#tier-shadow-${uid})"
-          d="M80 27 C70 40, 58 51, 49 59 C58 63, 66 62, 72 64 C77 66, 83 66, 88 64 C94 62, 102 63, 111 59 C102 51, 90 40, 80 27 Z"
-          fill="url(#pine-top-${uid})"/>
+            <rect x="122" y="138" width="17" height="15" rx="1.5" fill="url(#gift-red-${uid})" stroke="#f7e1b5" stroke-width="0.6"/>
+            <line x1="130.5" y1="138" x2="130.5" y2="153" stroke="#f7e1b5" stroke-width="1.4"/>
+            <line x1="122" y1="145" x2="139" y2="145" stroke="#f7e1b5" stroke-width="1.4"/>
 
-        <!-- Dải ruy-băng ánh vàng uốn quanh khối cây -->
-        <path d="M56 56 Q80 68 103 58" stroke="#f7e1b5" stroke-width="1.6" stroke-linecap="round" opacity="0.72" fill="none"/>
-        <path d="M44 83 Q80 98 116 84" stroke="#f7e1b5" stroke-width="1.8" stroke-linecap="round" opacity="0.72" fill="none"/>
-        <path d="M33 111 Q80 129 126 112" stroke="#f7e1b5" stroke-width="2" stroke-linecap="round" opacity="0.72" fill="none"/>
-
-        <!-- Quả châu 3D có điểm phản sáng -->
-        <circle cx="66" cy="54" r="4.2" fill="url(#bauble-red-${uid})"/>
-        <circle cx="93" cy="57" r="3.8" fill="url(#bauble-gold-${uid})"/>
-
-        <circle cx="54" cy="80" r="4.8" fill="url(#bauble-gold-${uid})"/>
-        <circle cx="81" cy="83" r="4.5" fill="url(#bauble-red-${uid})"/>
-        <circle cx="105" cy="79" r="4.4" fill="url(#bauble-gold-${uid})"/>
-
-        <circle cx="44" cy="108" r="5.2" fill="url(#bauble-red-${uid})"/>
-        <circle cx="71" cy="112" r="4.8" fill="url(#bauble-gold-${uid})"/>
-        <circle cx="96" cy="109" r="5.2" fill="url(#bauble-red-${uid})"/>
-        <circle cx="117" cy="106" r="4.5" fill="url(#bauble-gold-${uid})"/>
-
-        <circle cx="35" cy="136" r="5.5" fill="url(#bauble-gold-${uid})"/>
-        <circle cx="62" cy="140" r="5.5" fill="url(#bauble-red-${uid})"/>
-        <circle cx="88" cy="138" r="5.2" fill="url(#bauble-gold-${uid})"/>
-        <circle cx="115" cy="136" r="5.5" fill="url(#bauble-red-${uid})"/>
-
-        <!-- Đèn đom đóm lấp lánh trên tán thông -->
-        <circle class="noel-bauble-1" cx="76" cy="44" r="1.8" fill="#fff9e2"/>
-        <circle class="noel-bauble-2" cx="68" cy="70" r="2" fill="#fff9e2"/>
-        <circle class="noel-bauble-1" cx="92" cy="96" r="2.1" fill="#fff9e2"/>
-        <circle class="noel-bauble-2" cx="54" cy="126" r="2.1" fill="#fff9e2"/>
-        <circle class="noel-bauble-1" cx="104" cy="125" r="2" fill="#fff9e2"/>
-
-        <!-- Ngôi sao 3D tỏa sáng trên đỉnh -->
-        <g class="noel-star-pulse">
-          <circle cx="80" cy="18" r="13" fill="#f7e1b5" opacity="0.22"/>
-          <polygon points="80,5 83.8,13.5 93,14.3 86,20.4 88.2,29.5 80,24.6 71.8,29.5 74,20.4 67,14.3 76.2,13.5"
-            fill="url(#star-glow-${uid})" stroke="#fff8e6" stroke-width="0.6"/>
-        </g>
-      </svg>`;
+            <!-- Ngôi sao tỏa hào quang rực rỡ trên đỉnh -->
+            <g class="noel-star-pulse" filter="url(#warm-glow-${uid})">
+              <circle cx="90" cy="15" r="14" fill="#fff4cc" opacity="0.38"/>
+              <polygon points="90,2 93.5,11 103,11.8 95.8,17.8 98,27 90,22 82,27 84.2,17.8 77,11.8 86.5,11"
+                fill="#fff9e2" stroke="#ffd97d" stroke-width="0.6"/>
+            </g>
+          </svg>
+        </div>
+        <span class="noel-line-right"></span>
+      </div>`;
     }
 
-    // 1. Màn 1 (Thiệp chào Bước vào cõi Hưu)
+    // 1. Màn 1 (Đúng bố cục ảnh mẫu: MÙA GIÁNG SINH AN LÀNH -> 【 Hưu — 休 】 -> Cây thông + 2 đường kẻ ngôi sao -> Ảnh thuyền đêm)
     const thresholdCard = document.querySelector(".threshold-card");
     if (thresholdCard) {
-      const treeWrap = document.createElement("div");
-      treeWrap.className = "noel-tree-wrap";
-      treeWrap.innerHTML = `${create3DTreeSvg("m1")}<span class="noel-greeting-pill">✦ Mùa Giáng Sinh An Lành ✦</span>`;
+      const topLabel = thresholdCard.querySelector(".threshold-label, .eyebrow");
+      if (topLabel) {
+        topLabel.textContent = "MÙA GIÁNG SINH AN LÀNH";
+      } else {
+        const label = document.createElement("p");
+        label.className = "noel-top-subtitle";
+        label.textContent = "MÙA GIÁNG SINH AN LÀNH";
+        thresholdCard.prepend(label);
+      }
 
       const titleEl = thresholdCard.querySelector(".threshold-title");
-      if (titleEl) thresholdCard.insertBefore(treeWrap, titleEl);
-
-      const quoteEl = thresholdCard.querySelector(".threshold-quote");
-      if (quoteEl) {
-        quoteEl.innerHTML =
-          "“Đêm Giáng Sinh an lành — chạm nhẹ để bước qua cánh cửa tuyết rơi vào giấc mộng đêm nay…”";
+      if (titleEl) {
+        const treeDivider = document.createElement("div");
+        treeDivider.className = "noel-m1-tree-holder";
+        treeDivider.innerHTML = createGlowingTreeHtml("m1");
+        titleEl.insertAdjacentElement("afterend", treeDivider);
       }
     }
 
-    // 2. Giao diện chính (Hero): Cây thông 3D đặt gọn trên tiêu đề
+    // 2. Giao diện chính (Hero): Giữ nguyên bố cục TRẠM DỪNG CHÂN -> 【 Hưu — 休 】 -> Cây thông + 2 đường kẻ ngôi sao
     const heroContent = document.querySelector(".hero-content");
     if (heroContent) {
-      const heroTree = document.createElement("div");
-      heroTree.className = "hero-noel-tree";
-      heroTree.innerHTML = create3DTreeSvg("hero");
-      const eyebrow = heroContent.querySelector(".eyebrow");
-      if (eyebrow) heroContent.insertBefore(heroTree, eyebrow);
-      else heroContent.prepend(heroTree);
+      const heroTitle = heroContent.querySelector("h1, .hero-title");
+      if (heroTitle) {
+        const heroDivider = document.createElement("div");
+        heroDivider.className = "noel-hero-tree-holder";
+        heroDivider.innerHTML = createGlowingTreeHtml("hero");
+        heroTitle.insertAdjacentElement("afterend", heroDivider);
+      }
     }
 
     // 3. Huy hiệu Giáng Sinh trên Vé Thông Hành
