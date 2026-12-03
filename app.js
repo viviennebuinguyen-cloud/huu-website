@@ -1409,4 +1409,31 @@
         const label = document.createElement("p");
         label.className = "noel-top-subtitle";
         label.textContent = "MÙA GIÁNG SINH AN LÀNH";
-        thresholdCard.prepend(label
+      thresholdCard.prepend(label);
+    }
+
+    const titleEl = thresholdCard.querySelector(".threshold-title");
+    if (titleEl) {
+      const treeDivider = document.createElement("div");
+      treeDivider.className = "noel-m1-tree-holder";
+      treeDivider.innerHTML = createRealisticTreeHtml("m1");
+      titleEl.insertAdjacentElement("afterend", treeDivider);
+    }
+  }
+
+  // 2. Giao diện chính (Hero)
+  const heroContent = document.querySelector(".hero-content");
+  if (heroContent) {
+    const heroTitle = heroContent.querySelector("h1, .hero-title");
+    if (heroTitle) {
+      const heroDivider = document.createElement("div");
+      heroDivider.className = "noel-hero-tree-holder";
+      heroDivider.innerHTML = createRealisticTreeHtml("hero");
+      heroTitle.insertAdjacentElement("afterend", heroDivider);
+    }
+  }
+
+  // 3. Huy hiệu Giáng Sinh trên Vé Thông Hành
+  const passStamp = document.querySelector(".pass-stamp");
+  if (passStamp) passStamp.textContent = "🎄 NOEL · VÉ MỘNG";
+})();
