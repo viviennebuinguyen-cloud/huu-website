@@ -1757,3 +1757,143 @@ body.is-threshold-locked {
   pointer-events: none;
   z-index: 85;
 }
+/* ================= ĐỒ TRANG TRÍ NOEL & MÀN 1 ================= */
+/* Cho tuyết rơi phủ cả lên Màn 1 */
+.noel-snow-canvas {
+  z-index: 210 !important;
+}
+
+/* Màn 1: Thiệp chào Giáng Sinh */
+.dream-threshold .threshold-card {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(229, 198, 135, 0.16), transparent 55%),
+    radial-gradient(circle at 15% 15%, rgba(168, 42, 52, 0.22), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(27, 77, 62, 0.28), transparent 45%),
+    rgba(9, 15, 13, 0.94) !important;
+  border: 1.5px solid rgba(229, 198, 135, 0.45) !important;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85), 0 0 40px rgba(217, 107, 112, 0.14) !important;
+}
+
+.noel-corner-ornament {
+  position: absolute;
+  top: -2px;
+  width: 96px;
+  height: 96px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.noel-corner-left {
+  left: -2px;
+}
+
+.noel-corner-right {
+  right: -2px;
+  transform: scaleX(-1);
+}
+
+.noel-tree-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto 0.35rem;
+  position: relative;
+  z-index: 2;
+}
+
+.noel-tree-svg {
+  width: 68px;
+  height: 78px;
+  filter: drop-shadow(0 4px 14px rgba(229, 198, 135, 0.35));
+}
+
+.noel-star-pulse {
+  transform-origin: 50px 12px;
+  animation: noelStarTwinkle 2.2s ease-in-out infinite alternate;
+}
+
+.noel-bauble-1 {
+  animation: noelBulbGlow 1.8s ease-in-out infinite alternate;
+}
+
+.noel-bauble-2 {
+  animation: noelBulbGlow 2.4s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes noelStarTwinkle {
+  from { opacity: 0.72; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes noelBulbGlow {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+
+.noel-greeting-pill {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  padding: 0.22rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f7e1b5;
+  background: rgba(168, 42, 52, 0.28);
+  border: 1px solid rgba(229, 198, 135, 0.38);
+}
+
+/* Dây đèn Giáng Sinh chạy dưới thanh menu */
+.noel-garland-bar {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  overflow: hidden;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  border-top: 1px solid rgba(229, 198, 135, 0.14);
+}
+
+.noel-bulb {
+  width: 7px;
+  height: 11px;
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  margin-top: 3px;
+  position: relative;
+}
+
+.noel-bulb::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 2px;
+  width: 3px;
+  height: 3px;
+  background: #8c7a5b;
+}
+
+.noel-bulb:nth-child(4n+1) {
+  background: #f5d38c;
+  box-shadow: 0 0 10px #f5d38c;
+  animation: noelBulbGlow 1.6s ease-in-out infinite alternate;
+}
+
+.noel-bulb:nth-child(4n+2) {
+  background: #e05a63;
+  box-shadow: 0 0 10px #e05a63;
+  animation: noelBulbGlow 2.1s ease-in-out infinite alternate-reverse;
+}
+
+.noel-bulb:nth-child(4n+3) {
+  background: #6bc497;
+  box-shadow: 0 0 10px #6bc497;
+  animation: noelBulbGlow 1.9s ease-in-out infinite alternate;
+}
+
+.noel-bulb:nth-child(4n+4) {
+  background: #fff3d6;
+  box-shadow: 0 0 10px #fff3d6;
+  animation: noelBulbGlow 2.5s ease-in-out infinite alternate-reverse;
+}
