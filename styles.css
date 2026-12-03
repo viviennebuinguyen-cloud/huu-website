@@ -1757,7 +1757,7 @@ body.is-threshold-locked {
   pointer-events: none;
   z-index: 85;
 }
-/* ================= ĐỒ TRANG TRÍ NOEL & CÂY THÔNG 3D ================= */
+/* ================= ĐỒ TRANG TRÍ NOEL (BỐ CỤC CHUẨN MẪU) ================= */
 .noel-snow-canvas {
   z-index: 210 !important;
 }
@@ -1765,76 +1765,102 @@ body.is-threshold-locked {
 /* Màn 1: Thiệp chào Giáng Sinh */
 .dream-threshold .threshold-card {
   background:
-    radial-gradient(circle at 50% 0%, rgba(229, 198, 135, 0.16), transparent 55%),
-    radial-gradient(circle at 15% 15%, rgba(168, 42, 52, 0.22), transparent 45%),
-    radial-gradient(circle at 85% 15%, rgba(27, 77, 62, 0.28), transparent 45%),
-    rgba(9, 15, 13, 0.94) !important;
-  border: 1.5px solid rgba(229, 198, 135, 0.45) !important;
-  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85), 0 0 40px rgba(217, 107, 112, 0.14) !important;
+    radial-gradient(circle at 50% 24%, rgba(255, 224, 145, 0.16), transparent 50%),
+    rgba(9, 13, 14, 0.95) !important;
+  border: 1px solid rgba(229, 198, 135, 0.36) !important;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.88) !important;
+  padding-top: 2.1rem !important;
 }
 
-.noel-tree-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 0 auto 0.35rem;
-  position: relative;
-  z-index: 2;
-}
-
-.noel-3d-tree-svg {
-  filter: drop-shadow(0 10px 22px rgba(247, 215, 148, 0.28));
-}
-
-.hero-noel-tree {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  margin: 0 auto 0.55rem;
+.noel-top-subtitle {
+  font-size: 0.74rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(245, 226, 184, 0.86);
+  margin: 0 0 0.55rem;
   text-align: center;
 }
 
-.hero-noel-tree svg {
-  display: block;
-  margin-inline: auto;
+.dream-threshold .threshold-title {
+  margin-bottom: 0.25rem !important;
+}
+
+/* Hàng chứa cây thông phát sáng + 2 đường kẻ ngang kèm ngôi sao 4 cánh */
+.noel-divider-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto -0.45rem;
+  position: relative;
+  z-index: 3;
+}
+
+.noel-hero-tree-holder .noel-divider-row {
+  margin: 0.35rem auto 0.85rem;
+  max-width: 520px;
+}
+
+.noel-line-left,
+.noel-line-right {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(229, 198, 135, 0.55));
+  position: relative;
+}
+
+.noel-line-right {
+  background: linear-gradient(90deg, rgba(229, 198, 135, 0.55), transparent);
+}
+
+.noel-line-left::after {
+  content: "✦";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-52%);
+  font-size: 0.68rem;
+  color: #f7e1b5;
+}
+
+.noel-line-right::before {
+  content: "✦";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-52%);
+  font-size: 0.68rem;
+  color: #f7e1b5;
+}
+
+.noel-glow-tree-box {
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 18px rgba(255, 217, 125, 0.35));
 }
 
 .noel-star-pulse {
-  transform-origin: 80px 18px;
+  transform-origin: 90px 15px;
   animation: noelStarTwinkle 2.2s ease-in-out infinite alternate;
 }
 
 .noel-bauble-1 {
-  animation: noelBulbGlow 1.8s ease-in-out infinite alternate;
+  animation: noelBulbGlow 1.7s ease-in-out infinite alternate;
 }
 
 .noel-bauble-2 {
-  animation: noelBulbGlow 2.4s ease-in-out infinite alternate-reverse;
+  animation: noelBulbGlow 2.3s ease-in-out infinite alternate-reverse;
 }
 
 @keyframes noelStarTwinkle {
-  from { opacity: 0.75; transform: scale(0.93); }
-  to { opacity: 1; transform: scale(1.07); }
+  from { opacity: 0.78; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1.08); }
 }
 
 @keyframes noelBulbGlow {
-  from { opacity: 0.55; }
+  from { opacity: 0.5; }
   to { opacity: 1; }
-}
-
-.noel-greeting-pill {
-  display: inline-block;
-  margin-top: 0.25rem;
-  margin-bottom: 0.45rem;
-  padding: 0.22rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #f7e1b5;
-  background: rgba(168, 42, 52, 0.28);
-  border: 1px solid rgba(229, 198, 135, 0.38);
 }
 
 /* Họa tiết bông tuyết hai bên tiêu đề các mục lớn */
