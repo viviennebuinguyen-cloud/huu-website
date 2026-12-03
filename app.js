@@ -1273,12 +1273,12 @@
   })();
 // --- Trang trí Cây thông Noel dải lụa voan ánh kim 3D (Chuẩn ảnh mẫu 100%) ---
   (function initAllNoelDecorations() {
-    function createRibbonSilkTreeHtml(uid) {
+   function createRibbonSilkTreeHtml(uid) {
       return `
       <div class="noel-divider-row">
         <span class="noel-line-left"></span>
         <div class="noel-glow-tree-box">
-          <img src="./noel-tree.png" alt="Cây thông Noel" class="noel-real-tree-img" />
+          <img src="./noel-tree.jpg" alt="Cây thông Noel" class="noel-real-tree-img" />
         </div>
         <span class="noel-line-right"></span>
       </div>`;
