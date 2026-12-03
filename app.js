@@ -1271,56 +1271,144 @@
     }
     drawSnow();
   })();
-// --- Trang trí Cây thông, Quả châu & Dây đèn Giáng Sinh (Màn 1 + Giao diện chính) ---
+// --- Trang trí Cây thông Noel 3D (Màn 1 + Giao diện chính) ---
   (function initAllNoelDecorations() {
-    const treeSvgHtml = `
-      <svg width="76" height="88" viewBox="0 0 100 115" fill="none" style="display:block;margin:0 auto;">
-        <polygon class="noel-star-pulse" points="50,3 53.5,11 62,11.5 55.5,17 57.5,25 50,20.5 42.5,25 44.5,17 38,11.5 46.5,11" fill="#f7e1b5"/>
-        <polygon points="50,20 27,48 73,48" fill="#1e5440" stroke="#e5c687" stroke-width="1"/>
-        <polygon points="50,37 21,70 79,70" fill="#184736" stroke="#e5c687" stroke-width="1"/>
-        <polygon points="50,56 14,94 86,94" fill="#133b2d" stroke="#e5c687" stroke-width="1.1"/>
-        <rect x="44" y="94" width="12" height="14" rx="2" fill="#5c3d28" stroke="#e5c687" stroke-width="0.9"/>
-        <circle class="noel-bauble-1" cx="42" cy="41" r="2.8" fill="#e05a63"/>
-        <circle class="noel-bauble-2" cx="58" cy="43" r="2.5" fill="#f7e1b5"/>
-        <circle class="noel-bauble-2" cx="35" cy="62" r="3" fill="#f7e1b5"/>
-        <circle class="noel-bauble-1" cx="52" cy="58" r="2.7" fill="#e05a63"/>
-        <circle class="noel-bauble-2" cx="65" cy="64" r="2.8" fill="#fff3d6"/>
-        <circle class="noel-bauble-1" cx="29" cy="84" r="3.2" fill="#e05a63"/>
-        <circle class="noel-bauble-2" cx="46" cy="80" r="2.9" fill="#f7e1b5"/>
-        <circle class="noel-bauble-1" cx="61" cy="86" r="3.1" fill="#e05a63"/>
-        <circle class="noel-bauble-2" cx="73" cy="82" r="2.7" fill="#f7e1b5"/>
-      </svg>`;
+    function create3DTreeSvg(uid) {
+      return `
+      <svg class="noel-3d-tree-svg" width="118" height="138" viewBox="0 0 160 185" fill="none">
+        <defs>
+          <!-- Hào quang ấm phía sau cây -->
+          <radialGradient id="aura-${uid}" cx="50%" cy="48%" r="50%">
+            <stop offset="0%" stop-color="#f7d794" stop-opacity="0.34"/>
+            <stop offset="55%" stop-color="#2c6e54" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#060a09" stop-opacity="0"/>
+          </radialGradient>
 
-    const cornerSvgHtml = `
-      <svg width="100" height="100" viewBox="0 0 120 120" fill="none">
-        <path d="M0 0 C45 10, 82 32, 112 72" stroke="#245c47" stroke-width="5" stroke-linecap="round"/>
-        <path d="M16 5 C28 24, 34 38, 28 56" stroke="#2d6e55" stroke-width="3" stroke-linecap="round"/>
-        <path d="M42 14 C56 30, 64 46, 60 64" stroke="#1e4f3d" stroke-width="3" stroke-linecap="round"/>
-        <path d="M68 28 C82 42, 90 56, 88 72" stroke="#2d6e55" stroke-width="2.6" stroke-linecap="round"/>
-        <line x1="36" y1="18" x2="36" y2="46" stroke="#e5c687" stroke-width="1.2"/>
-        <circle cx="36" cy="54" r="8.5" fill="#b8323c" stroke="#f7e1b5" stroke-width="1.2"/>
-        <line x1="72" y1="32" x2="72" y2="64" stroke="#e5c687" stroke-width="1.2"/>
-        <circle cx="72" cy="71" r="7" fill="#d9b26f" stroke="#fff3d6" stroke-width="1.2"/>
-        <circle cx="20" cy="22" r="2.8" fill="#e05a63"/>
-        <circle cx="26" cy="18" r="2.8" fill="#e05a63"/>
+          <!-- Khối tán lá thông 3D (sáng bên trái, tối đổ bóng bên phải) -->
+          <linearGradient id="pine-top-${uid}" x1="25%" y1="15%" x2="85%" y2="90%">
+            <stop offset="0%" stop-color="#3a8b6c"/>
+            <stop offset="48%" stop-color="#1d5641"/>
+            <stop offset="100%" stop-color="#0b261c"/>
+          </linearGradient>
+          <linearGradient id="pine-mid-${uid}" x1="20%" y1="15%" x2="88%" y2="90%">
+            <stop offset="0%" stop-color="#327d60"/>
+            <stop offset="50%" stop-color="#174937"/>
+            <stop offset="100%" stop-color="#091f17"/>
+          </linearGradient>
+          <linearGradient id="pine-bot-${uid}" x1="18%" y1="15%" x2="90%" y2="92%">
+            <stop offset="0%" stop-color="#2a6e54"/>
+            <stop offset="52%" stop-color="#123d2e"/>
+            <stop offset="100%" stop-color="#071913"/>
+          </linearGradient>
+
+          <!-- Khối thân gỗ 3D -->
+          <linearGradient id="trunk-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#7a5136"/>
+            <stop offset="45%" stop-color="#4e311e"/>
+            <stop offset="100%" stop-color="#26160c"/>
+          </linearGradient>
+
+          <!-- Khối cầu quả châu đỏ 3D -->
+          <radialGradient id="bauble-red-${uid}" cx="32%" cy="28%" r="70%">
+            <stop offset="0%" stop-color="#ff9ea5"/>
+            <stop offset="28%" stop-color="#d93843"/>
+            <stop offset="78%" stop-color="#7a141c"/>
+            <stop offset="100%" stop-color="#42080d"/>
+          </radialGradient>
+
+          <!-- Khối cầu quả châu vàng champagne 3D -->
+          <radialGradient id="bauble-gold-${uid}" cx="32%" cy="28%" r="70%">
+            <stop offset="0%" stop-color="#fff8e6"/>
+            <stop offset="32%" stop-color="#edd08e"/>
+            <stop offset="78%" stop-color="#9e7634"/>
+            <stop offset="100%" stop-color="#573d14"/>
+          </radialGradient>
+
+          <!-- Ánh vàng ngôi sao đỉnh cây -->
+          <radialGradient id="star-glow-${uid}" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fffbe8"/>
+            <stop offset="45%" stop-color="#f5d284"/>
+            <stop offset="100%" stop-color="#b88835"/>
+          </radialGradient>
+
+          <!-- Đổ bóng giữa các tầng lá -->
+          <filter id="tier-shadow-${uid}" x="-15%" y="-10%" width="130%" height="135%">
+            <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#020806" flood-opacity="0.65"/>
+          </filter>
+        </defs>
+
+        <!-- Quầng sáng nền & bóng đổ dưới chân cây -->
+        <circle cx="80" cy="92" r="76" fill="url(#aura-${uid})"/>
+        <ellipse cx="80" cy="166" rx="44" ry="8" fill="#020504" opacity="0.72"/>
+
+        <!-- Thân cây 3D -->
+        <path d="M71 142 L89 142 L92 165 C84 168, 76 168, 68 165 Z" fill="url(#trunk-${uid})"/>
+
+        <!-- Tầng lá 4 (Đáy) -->
+        <path filter="url(#tier-shadow-${uid})"
+          d="M80 96 C62 114, 38 130, 22 141 C34 146, 46 144, 55 148 C68 153, 92 153, 105 148 C114 144, 126 146, 138 141 C122 130, 98 114, 80 96 Z"
+          fill="url(#pine-bot-${uid})"/>
+
+        <!-- Tầng lá 3 -->
+        <path filter="url(#tier-shadow-${uid})"
+          d="M80 72 C64 89, 44 103, 30 113 C41 118, 51 116, 60 120 C71 124, 89 124, 100 120 C109 116, 119 118, 130 113 C116 103, 96 89, 80 72 Z"
+          fill="url(#pine-mid-${uid})"/>
+
+        <!-- Tầng lá 2 -->
+        <path filter="url(#tier-shadow-${uid})"
+          d="M80 49 C66 64, 51 77, 39 86 C49 90, 58 89, 65 92 C74 95, 86 95, 95 92 C102 89, 111 90, 121 86 C109 77, 94 64, 80 49 Z"
+          fill="url(#pine-top-${uid})"/>
+
+        <!-- Tầng lá 1 (Ngọn) -->
+        <path filter="url(#tier-shadow-${uid})"
+          d="M80 27 C70 40, 58 51, 49 59 C58 63, 66 62, 72 64 C77 66, 83 66, 88 64 C94 62, 102 63, 111 59 C102 51, 90 40, 80 27 Z"
+          fill="url(#pine-top-${uid})"/>
+
+        <!-- Dải ruy-băng ánh vàng uốn quanh khối cây -->
+        <path d="M56 56 Q80 68 103 58" stroke="#f7e1b5" stroke-width="1.6" stroke-linecap="round" opacity="0.72" fill="none"/>
+        <path d="M44 83 Q80 98 116 84" stroke="#f7e1b5" stroke-width="1.8" stroke-linecap="round" opacity="0.72" fill="none"/>
+        <path d="M33 111 Q80 129 126 112" stroke="#f7e1b5" stroke-width="2" stroke-linecap="round" opacity="0.72" fill="none"/>
+
+        <!-- Quả châu 3D có điểm phản sáng -->
+        <circle cx="66" cy="54" r="4.2" fill="url(#bauble-red-${uid})"/>
+        <circle cx="93" cy="57" r="3.8" fill="url(#bauble-gold-${uid})"/>
+
+        <circle cx="54" cy="80" r="4.8" fill="url(#bauble-gold-${uid})"/>
+        <circle cx="81" cy="83" r="4.5" fill="url(#bauble-red-${uid})"/>
+        <circle cx="105" cy="79" r="4.4" fill="url(#bauble-gold-${uid})"/>
+
+        <circle cx="44" cy="108" r="5.2" fill="url(#bauble-red-${uid})"/>
+        <circle cx="71" cy="112" r="4.8" fill="url(#bauble-gold-${uid})"/>
+        <circle cx="96" cy="109" r="5.2" fill="url(#bauble-red-${uid})"/>
+        <circle cx="117" cy="106" r="4.5" fill="url(#bauble-gold-${uid})"/>
+
+        <circle cx="35" cy="136" r="5.5" fill="url(#bauble-gold-${uid})"/>
+        <circle cx="62" cy="140" r="5.5" fill="url(#bauble-red-${uid})"/>
+        <circle cx="88" cy="138" r="5.2" fill="url(#bauble-gold-${uid})"/>
+        <circle cx="115" cy="136" r="5.5" fill="url(#bauble-red-${uid})"/>
+
+        <!-- Đèn đom đóm lấp lánh trên tán thông -->
+        <circle class="noel-bauble-1" cx="76" cy="44" r="1.8" fill="#fff9e2"/>
+        <circle class="noel-bauble-2" cx="68" cy="70" r="2" fill="#fff9e2"/>
+        <circle class="noel-bauble-1" cx="92" cy="96" r="2.1" fill="#fff9e2"/>
+        <circle class="noel-bauble-2" cx="54" cy="126" r="2.1" fill="#fff9e2"/>
+        <circle class="noel-bauble-1" cx="104" cy="125" r="2" fill="#fff9e2"/>
+
+        <!-- Ngôi sao 3D tỏa sáng trên đỉnh -->
+        <g class="noel-star-pulse">
+          <circle cx="80" cy="18" r="13" fill="#f7e1b5" opacity="0.22"/>
+          <polygon points="80,5 83.8,13.5 93,14.3 86,20.4 88.2,29.5 80,24.6 71.8,29.5 74,20.4 67,14.3 76.2,13.5"
+            fill="url(#star-glow-${uid})" stroke="#fff8e6" stroke-width="0.6"/>
+        </g>
       </svg>`;
+    }
 
     // 1. Màn 1 (Thiệp chào Bước vào cõi Hưu)
     const thresholdCard = document.querySelector(".threshold-card");
     if (thresholdCard) {
-      const leftCorner = document.createElement("div");
-      leftCorner.className = "noel-corner-ornament noel-corner-left";
-      leftCorner.innerHTML = cornerSvgHtml;
-
-      const rightCorner = document.createElement("div");
-      rightCorner.className = "noel-corner-ornament noel-corner-right";
-      rightCorner.innerHTML = cornerSvgHtml;
-
-      thresholdCard.prepend(leftCorner, rightCorner);
-
       const treeWrap = document.createElement("div");
       treeWrap.className = "noel-tree-wrap";
-      treeWrap.innerHTML = `${treeSvgHtml}<span class="noel-greeting-pill">✦ Mùa Giáng Sinh An Lành ✦</span>`;
+      treeWrap.innerHTML = `${create3DTreeSvg("m1")}<span class="noel-greeting-pill">✦ Mùa Giáng Sinh An Lành ✦</span>`;
 
       const titleEl = thresholdCard.querySelector(".threshold-title");
       if (titleEl) thresholdCard.insertBefore(treeWrap, titleEl);
@@ -1332,44 +1420,18 @@
       }
     }
 
-    // 2. Dây đèn nhấp nháy dưới thanh Header
-    const header = document.querySelector(".site-header");
-    if (header) {
-      const garland = document.createElement("div");
-      garland.className = "noel-garland-bar";
-      const bulbCount = window.innerWidth < 640 ? 14 : 28;
-      for (let i = 0; i < bulbCount; i++) {
-        const bulb = document.createElement("span");
-        bulb.className = "noel-bulb";
-        garland.appendChild(bulb);
-      }
-      header.appendChild(garland);
-    }
-
-    // 3. Giao diện chính (Hero): Cây thông trên tiêu đề & 2 chùm quả châu ở góc
-    const heroSection = document.querySelector(".hero");
+    // 2. Giao diện chính (Hero): Cây thông 3D đặt gọn trên tiêu đề
     const heroContent = document.querySelector(".hero-content");
-    if (heroSection) {
-      const leftEl = document.createElement("div");
-      leftEl.className = "hero-noel-corner hero-noel-left";
-      leftEl.innerHTML = cornerSvgHtml;
-
-      const rightEl = document.createElement("div");
-      rightEl.className = "hero-noel-corner hero-noel-right";
-      rightEl.innerHTML = cornerSvgHtml;
-
-      heroSection.append(leftEl, rightEl);
-    }
     if (heroContent) {
       const heroTree = document.createElement("div");
       heroTree.className = "hero-noel-tree";
-      heroTree.innerHTML = treeSvgHtml;
+      heroTree.innerHTML = create3DTreeSvg("hero");
       const eyebrow = heroContent.querySelector(".eyebrow");
       if (eyebrow) heroContent.insertBefore(heroTree, eyebrow);
       else heroContent.prepend(heroTree);
     }
 
-    // 4. Huy hiệu Giáng Sinh trên Vé Thông Hành
+    // 3. Huy hiệu Giáng Sinh trên Vé Thông Hành
     const passStamp = document.querySelector(".pass-stamp");
     if (passStamp) passStamp.textContent = "🎄 NOEL · VÉ MỘNG";
   })();
