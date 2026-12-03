@@ -1896,12 +1896,19 @@ body.is-threshold-locked {
   pointer-events: none;
 }
 
-/* Đường bay của Ông già Noel & Cỗ xe tuần lộc */
-.noel-santa-track {
+/* Đường bay của Ông già Noel & Cỗ xe tuần lộc nằm giữa khoảng trời trống phía trên */
+.hero-content {
   position: relative;
+}
+
+.noel-santa-track {
+  position: absolute;
+  top: -78px;
+  left: 0;
+  right: 0;
   width: 100%;
-  height: 54px;
-  overflow: hidden;
+  height: 58px;
+  overflow: visible;
   pointer-events: none;
   z-index: 15;
 }
