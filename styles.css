@@ -2177,3 +2177,20 @@ body.is-threshold-locked {
     -webkit-backdrop-filter: blur(8px) saturate(135%);
   }
 }
+/* Đưa các hộp nội dung trong thẻ Cõi Phòng về nền kính trong suốt như huy hiệu "Êm đềm · Không drama" */
+.realm-card p,
+.room-card p,
+.realm-card > div:not(:first-child) > div,
+.room-card > div:not(:first-child) > div,
+.realm-card [class*="desc"],
+.room-card [class*="desc"],
+.realm-card [class*="sub"],
+.room-card [class*="sub"],
+.realm-card [class*="box"],
+.room-card [class*="box"] {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
