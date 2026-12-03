@@ -1271,9 +1271,9 @@
     }
     drawSnow();
   })();
-// --- Trang trí Cây thông Noel dải lụa voan ánh kim 3D (Chuẩn ảnh mẫu 100%) ---
+// --- Trang trí Cây thông Noel ảnh thật (Chuẩn ảnh mẫu 100%) ---
   (function initAllNoelDecorations() {
-   function createRibbonSilkTreeHtml(uid) {
+    function createRibbonSilkTreeHtml() {
       return `
       <div class="noel-divider-row">
         <span class="noel-line-left"></span>
@@ -1283,3 +1283,43 @@
         <span class="noel-line-right"></span>
       </div>`;
     }
+
+    // 1. Màn 1
+    const thresholdCard = document.querySelector(".threshold-card");
+    if (thresholdCard) {
+      const topLabel = thresholdCard.querySelector(".threshold-label, .eyebrow");
+      if (topLabel) {
+        topLabel.innerHTML =
+          '<span style="display:block;margin-bottom:0.35rem;color:#f5e2b8;">MÙA GIÁNG SINH AN LÀNH,</span>TRẠM DỪNG CHÂN GIỮA THỰC VÀ MỘNG';
+      } else {
+        const label = document.createElement("p");
+        label.className = "noel-top-subtitle";
+        label.textContent = "MÙA GIÁNG SINH AN LÀNH,";
+        thresholdCard.prepend(label);
+      }
+
+      const titleEl = thresholdCard.querySelector(".threshold-title");
+      if (titleEl) {
+        const treeDivider = document.createElement("div");
+        treeDivider.className = "noel-m1-tree-holder";
+        treeDivider.innerHTML = createRibbonSilkTreeHtml();
+        titleEl.insertAdjacentElement("afterend", treeDivider);
+      }
+    }
+
+    // 2. Giao diện chính (Hero)
+    const heroContent = document.querySelector(".hero-content");
+    if (heroContent) {
+      const heroTitle = heroContent.querySelector("h1, .hero-title");
+      if (heroTitle) {
+        const heroDivider = document.createElement("div");
+        heroDivider.className = "noel-hero-tree-holder";
+        heroDivider.innerHTML = createRibbonSilkTreeHtml();
+        heroTitle.insertAdjacentElement("afterend", heroDivider);
+      }
+    }
+
+    // 3. Huy hiệu Giáng Sinh trên Vé Thông Hành
+    const passStamp = document.querySelector(".pass-stamp");
+    if (passStamp) passStamp.textContent = "🎄 NOEL · VÉ MỘNG";
+  })();
