@@ -1431,7 +1431,13 @@
         });
     });
     observer.observe(document.body, { childList: true, subtree: true, attributes: true });
-
+// Chỉ gắn hiệu ứng hồng tím hoàng hôn cho đúng 2 thẻ ảnh Phòng Chuyện & Phòng TXTM
+    document.querySelectorAll(".format-card, .mode-card").forEach((card) => {
+      const title = card.querySelector("h3");
+      if (title && (title.textContent.includes("Phòng Chuyện") || title.textContent.includes("Phòng TXTM"))) {
+        card.classList.add("noel-twilight-card");
+      }
+    });
     // Huy hiệu Giáng Sinh trên Vé Thông Hành
     const passStamp = document.querySelector(".pass-stamp");
    if (passStamp) {
