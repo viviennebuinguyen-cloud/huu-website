@@ -953,11 +953,30 @@
     const audio = document.getElementById("bgMusic");
     const threshold = document.getElementById("dreamThreshold");
     const enterBtn = document.getElementById("enterHuuBtn");
-    const tracks = Array.isArray(DATA.musicTracks) && DATA.musicTracks.length
+    function isNoelSeasonVN() {
+      const parts = {};
+      new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        month: "2-digit",
+        day: "2-digit",
+      })
+        .formatToParts(new Date())
+        .forEach((p) => {
+          if (p.type !== "literal") parts[p.type] = p.value;
+        });
+      const mmdd = `${parts.month}-${parts.day}`;
+      return mmdd >= "12-01" && mmdd <= "12-27";
+    }
+
+    const inNoel = isNoelSeasonVN();
+
+    const tracks = inNoel
+      ? ["asset/Last Christmas.mp3"]
+      : Array.isArray(DATA.musicTracks) && DATA.musicTracks.length
       ? DATA.musicTracks
       : ["assets/audio/ambient-dream.aac"];
 
-    const STORAGE_KEY = "huu_last_track_idx";
+    const STORAGE_KEY = inNoel ? "huu_noel_track_idx" : "huu_last_track_idx";
     function readLastTrackIdx() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
