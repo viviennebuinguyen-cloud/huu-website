@@ -1731,11 +1731,6 @@ body.is-threshold-locked {
   --rose-soft: #d96b70;
 }
 
-.ambient-glow-1 {
-  background: radial-gradient(circle, #7a232b, transparent 70%);
-  opacity: 0.22;
-}
-
 .ambient-glow-2 {
   background: radial-gradient(circle, #1b4d3e, transparent 70%);
   opacity: 0.24;
