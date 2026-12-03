@@ -2028,25 +2028,46 @@ body.is-threshold-locked {
     padding-top: 2.6rem !important;
   }
 }
-/* Làm rõ chữ mô tả trên nền sáng mà không làm tối ảnh */
+/* Hiệu ứng chữ nổi bật mềm mại, giữ trọn chất thơ mộng trên nền mây */
 @media (max-width: 768px) {
+  .realm-card h3,
+  .room-card h3,
+  .format-card h3,
+  .mode-card h3 {
+    color: #fffdf7 !important;
+    text-shadow:
+      0 2px 12px rgba(10, 12, 18, 0.78),
+      0 0 24px rgba(10, 12, 18, 0.45) !important;
+  }
+
   .realm-card p,
   .room-card p,
   .format-card p,
   .mode-card p {
-    color: #fffdf7 !important;
-    background: rgba(6, 9, 13, 0.55);
-    padding: 0.45rem 0.65rem;
-    border-radius: 8px;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9) !important;
+    color: #fffbf2 !important;
+    background: radial-gradient(
+      ellipse 85% 75% at 50% 50%,
+      rgba(12, 14, 22, 0.46) 0%,
+      rgba(12, 14, 22, 0.18) 65%,
+      transparent 100%
+    ) !important;
+    padding: 0.4rem 0.5rem !important;
+    border-radius: 16px;
+    text-shadow:
+      0 1px 4px rgba(8, 10, 16, 0.92),
+      0 2px 14px rgba(8, 10, 16, 0.72) !important;
   }
 
   .realm-card button,
   .room-card button,
   .format-card button,
   .mode-card button {
-    background: rgba(6, 9, 13, 0.72) !important;
-    color: #fffdf7 !important;
-    border-color: rgba(247, 225, 181, 0.65) !important;
+    background: rgba(15, 18, 28, 0.36) !important;
+    color: #fffbf2 !important;
+    border: 1px solid rgba(255, 244, 222, 0.58) !important;
+    box-shadow: 0 4px 18px rgba(8, 10, 16, 0.38) !important;
+    backdrop-filter: blur(8px) saturate(120%);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    text-shadow: 0 1px 6px rgba(8, 10, 16, 0.8) !important;
   }
 }
