@@ -2094,23 +2094,16 @@ body.is-threshold-locked {
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
-/* Chỉ làm rõ chữ & giữ tông hồng tím hoàng hôn cho riêng 2 thẻ Hình thức tiếp chuyện (ngoài khung điền vé) */
+/* Chỉ áp dụng hiệu ứng sương hồng tím cho đúng 2 thẻ ảnh Phòng Chuyện & Phòng TXTM */
 @media (max-width: 768px) {
-  .format-card:not(.noel-festive-card *):not([class*="booking"] *):not([class*="form"] *),
-  .mode-card:not(.noel-festive-card *):not([class*="booking"] *):not([class*="form"] *) {
-    /* Giữ nguyên nền ảnh */
-  }
-
-  .format-card:not(.noel-festive-card *):not([class*="booking"] *):not([class*="form"] *) h3,
-  .mode-card:not(.noel-festive-card *):not([class*="booking"] *):not([class*="form"] *) h3 {
+  .noel-twilight-card h3 {
     color: #fff6fa !important;
     text-shadow:
       0 2px 10px rgba(42, 20, 62, 0.85),
       0 0 22px rgba(155, 92, 168, 0.5) !important;
   }
 
-  .format-card:not(.noel-festive-card *):not([class*="booking"] *):not([class*="form"] *) h3 span,
-  .mode-card:not(.noel-festive-card *):not([class*="booking"] *):not([class*="form"] *) h3 span {
+  .noel-twilight-card h3 span {
     background: rgba(58, 28, 76, 0.62) !important;
     color: #fff5fa !important;
     border: 1px solid rgba(255, 214, 235, 0.68) !important;
@@ -2120,8 +2113,7 @@ body.is-threshold-locked {
     -webkit-backdrop-filter: blur(6px);
   }
 
-  .format-card:not(.noel-festive-card *):not([class*="booking"] *):not([class*="form"] *) p,
-  .mode-card:not(.noel-festive-card *):not([class*="booking"] *):not([class*="form"] *) p {
+  .noel-twilight-card p {
     color: #fff4f9 !important;
     background: radial-gradient(
       ellipse 92% 85% at 50% 50%,
@@ -2136,8 +2128,7 @@ body.is-threshold-locked {
       0 2px 12px rgba(58, 26, 82, 0.78) !important;
   }
 
-  .format-card:not(.noel-festive-card *):not([class*="booking"] *):not([class*="form"] *) button,
-  .mode-card:not(.noel-festive-card *):not([class*="booking"] *):not([class*="form"] *) button {
+  .noel-twilight-card button {
     background: linear-gradient(
       135deg,
       rgba(66, 35, 92, 0.46),
