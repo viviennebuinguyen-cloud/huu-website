@@ -1855,3 +1855,143 @@ body.is-threshold-locked {
   -webkit-mask-image: radial-gradient(ellipse 50% 48% at 50% 52%, #000 62%, transparent 100%);
   mask-image: radial-gradient(ellipse 50% 48% at 50% 52%, #000 62%, transparent 100%);
 }
+/* ================= HIỆU ỨNG CHUYỂN ĐỘNG GIÁNG SINH ================= */
+.dream-threshold {
+  overflow: hidden;
+}
+
+.threshold-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Đường bay của Ông già Noel & Cỗ xe tuần lộc */
+.noel-santa-track {
+  position: relative;
+  width: 100%;
+  height: 54px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.dream-threshold > .noel-santa-track {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+}
+
+.noel-santa-sleigh {
+  position: absolute;
+  top: 2px;
+  left: -210px;
+  filter: drop-shadow(0 0 10px rgba(255, 224, 145, 0.65));
+  animation: santaSkyFlight 14s linear infinite;
+}
+
+@keyframes santaSkyFlight {
+  0% {
+    transform: translateX(0) translateY(8px) rotate(-4deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  30% {
+    transform: translateX(32vw) translateY(-6px) rotate(-1deg);
+  }
+  65% {
+    transform: translateX(72vw) translateY(4px) rotate(2deg);
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100vw + 230px)) translateY(-5px) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+/* Hiệu ứng tuần lộc phi nước đại & mũi đỏ Rudolf chớp sáng */
+.noel-reindeer-gallop {
+  transform-origin: 150px 26px;
+  animation: reindeerGallop 0.75s ease-in-out infinite alternate;
+}
+
+.noel-reindeer-gallop-lead {
+  transform-origin: 180px 22px;
+  animation: reindeerGallop 0.75s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes reindeerGallop {
+  from { transform: translateY(-1.5px) rotate(-3deg); }
+  to { transform: translateY(1.5px) rotate(3deg); }
+}
+
+.noel-rudolf-nose {
+  animation: rudolfGlow 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes rudolfGlow {
+  from { opacity: 0.45; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1.25); }
+}
+
+/* Bụi sao lấp lánh phía sau xe trượt tuyết */
+.noel-trail-1 { animation: trailTwinkle 1.1s ease-in-out infinite alternate; }
+.noel-trail-2 { animation: trailTwinkle 1.5s ease-in-out infinite alternate-reverse; }
+.noel-trail-3 { animation: trailTwinkle 0.9s ease-in-out infinite alternate; }
+
+@keyframes trailTwinkle {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+/* Họa tiết cành thông, tất Noel & kẹo gậy đung đưa ở 2 góc trên */
+.noel-corner-ornament {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.94;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+}
+
+.noel-corner-left { left: 0; }
+.noel-corner-right { right: 0; }
+
+.noel-swing-item {
+  transform-origin: 14px 4px;
+  animation: noelStockingSwing 2.8s ease-in-out infinite alternate;
+}
+
+.noel-swing-slow {
+  transform-origin: 62px 10px;
+  animation: noelStockingSwing 3.6s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes noelStockingSwing {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(7deg); }
+}
+
+/* Chuông vàng rung nhẹ trên nút "Bước vào cõi Hưu" */
+.threshold-enter::before {
+  content: "🔔";
+  display: inline-block;
+  margin-right: 0.4rem;
+  animation: bellRing 2.4s ease-in-out infinite;
+}
+
+.threshold-enter::after {
+  content: " ✨";
+}
+
+@keyframes bellRing {
+  0%, 70%, 100% { transform: rotate(0deg); }
+  75% { transform: rotate(16deg); }
+  80% { transform: rotate(-14deg); }
+  85% { transform: rotate(10deg); }
+  90% { transform: rotate(-8deg); }
+}
