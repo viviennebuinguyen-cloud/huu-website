@@ -1434,5 +1434,11 @@
 
     // Huy hiệu Giáng Sinh trên Vé Thông Hành
     const passStamp = document.querySelector(".pass-stamp");
-    if (passStamp) passStamp.textContent = "🎅 NOEL 2026 · VÉ MỘNG";
+   if (passStamp) {
+  passStamp.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="vertical-align:-2px;margin-right:4px;">
+    <path d="M4 17 C5 10, 11 5, 18 7 L20 11 C17 11, 15 13, 15 17 Z" fill="#d94848" stroke="#f7e1b5" stroke-width="1.2"/>
+    <rect x="3" y="16.5" width="13" height="3.5" rx="1.7" fill="#fff8eb" stroke="#d4a64a" stroke-width="0.9"/>
+    <circle cx="20.5" cy="11.5" r="2.1" fill="#fff8eb" stroke="#d4a64a" stroke-width="0.9"/>
+  </svg>NOEL 2026 - VÉ THÔNG HÀNH`;
+}
   })();
