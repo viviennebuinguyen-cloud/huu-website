@@ -2017,3 +2017,14 @@ body.is-threshold-locked {
   85% { transform: rotate(10deg); }
   90% { transform: rotate(-8deg); }
 }
+/* Tự động thu nhỏ tất Noel & đẩy chữ lùi xuống trên màn hình điện thoại */
+@media (max-width: 768px) {
+  .noel-corner-ornament {
+    width: 58px !important;
+    height: 58px !important;
+  }
+
+  .noel-festive-card {
+    padding-top: 2.6rem !important;
+  }
+}
