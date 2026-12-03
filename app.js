@@ -969,7 +969,7 @@
 
     const inNoel = isNoelSeasonVN();
 
-    const noelTrack = encodeURI("asset/Last Christmas.mp3");
+    const noelTrack = encodeURI("assets/audio/Last Christmas.mp3");
     const tracks = inNoel
       ? [noelTrack]
       : Array.isArray(DATA.musicTracks) && DATA.musicTracks.length
