@@ -1844,3 +1844,14 @@ body.is-threshold-locked {
   transform-origin: 100px 18px;
   animation: noelStarTwinkle 2.2s ease-in-out infinite alternate;
 }
+/* Ảnh cây thông thật hòa trộn nền đen */
+.noel-real-tree-img {
+  width: 175px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  mix-blend-mode: screen;
+  /* Làm mềm 4 cạnh ảnh để không bao giờ lộ viền khung chữ nhật */
+  -webkit-mask-image: radial-gradient(ellipse 50% 48% at 50% 52%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 48% at 50% 52%, #000 62%, transparent 100%);
+}
