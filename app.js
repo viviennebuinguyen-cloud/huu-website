@@ -1217,3 +1217,57 @@
   initDreamThresholdAndMusic();
   initTypingStardust();
 })();
+// --- Hiệu ứng tuyết rơi Giáng Sinh ---
+  (function initNoelSnow() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const snowCanvas = document.createElement("canvas");
+    snowCanvas.className = "noel-snow-canvas";
+    document.body.appendChild(snowCanvas);
+
+    const ctx = snowCanvas.getContext("2d");
+    if (!ctx) return;
+
+    let w = (snowCanvas.width = window.innerWidth);
+    let h = (snowCanvas.height = window.innerHeight);
+    window.addEventListener("resize", () => {
+      w = snowCanvas.width = window.innerWidth;
+      h = snowCanvas.height = window.innerHeight;
+    });
+
+    const flakeCount = w < 640 ? 32 : 55;
+    const flakes = Array.from({ length: flakeCount }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 0.9 + Math.random() * 2.2,
+      vy: 0.35 + Math.random() * 0.75,
+      vx: (Math.random() - 0.5) * 0.35,
+      sway: Math.random() * Math.PI * 2,
+      alpha: 0.25 + Math.random() * 0.5,
+    }));
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.sway += 0.015;
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.sway) * 0.25;
+
+        if (f.y > h + 6) {
+          f.y = -6;
+          f.x = Math.random() * w;
+        }
+        if (f.x > w + 6) f.x = -6;
+        if (f.x < -6) f.x = w + 6;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 250, 240, ${f.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+  })();
