@@ -2028,44 +2028,25 @@ body.is-threshold-locked {
     padding-top: 2.6rem !important;
   }
 }
-/* Tăng độ tương phản nửa dưới các thẻ Cõi Phòng để chữ luôn rõ nét trên điện thoại */
-.realm-card::after,
-.room-card::after,
-[class*="realm"]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(6, 9, 13, 0.88) 0%,
-    rgba(6, 9, 13, 0.58) 38%,
-    rgba(6, 9, 13, 0.08) 68%,
-    transparent 100%
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-.realm-card > *,
-.room-card > *,
-[class*="realm"] > * {
-  position: relative;
-  z-index: 2;
-}
-
+/* Làm rõ chữ mô tả trên nền sáng mà không làm tối ảnh */
 @media (max-width: 768px) {
   .realm-card p,
   .room-card p,
-  [class*="realm"] p {
-    color: rgba(255, 250, 240, 0.94) !important;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85) !important;
+  .format-card p,
+  .mode-card p {
+    color: #fffdf7 !important;
+    background: rgba(6, 9, 13, 0.55);
+    padding: 0.45rem 0.65rem;
+    border-radius: 8px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9) !important;
   }
 
   .realm-card button,
   .room-card button,
-  [class*="realm"] button {
-    background: rgba(11, 15, 20, 0.68) !important;
-    border-color: rgba(247, 225, 181, 0.55) !important;
-    backdrop-filter: blur(4px);
+  .format-card button,
+  .mode-card button {
+    background: rgba(6, 9, 13, 0.72) !important;
+    color: #fffdf7 !important;
+    border-color: rgba(247, 225, 181, 0.65) !important;
   }
 }
