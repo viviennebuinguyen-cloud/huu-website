@@ -413,6 +413,27 @@
                 </div>
               </div>
 
+              <!-- Hình thức phòng: Phòng công khai & Phòng kín -->
+              <div class="conditional-box" id="roomPrivacyWrap" style="margin-top: 1rem;">
+                <p class="conditional-title">Hình thức phòng <span class="req">*</span></p>
+                <div class="sub-choice-grid">
+                  <label class="sub-choice-card">
+                    <input type="radio" name="roomPrivacy" value="Phòng công khai" checked />
+                    <div>
+                      <strong>Phòng công khai</strong>
+                      <p>Không gian mở theo quy ước chung của phòng.</p>
+                    </div>
+                  </label>
+                  <label class="sub-choice-card">
+                    <input type="radio" name="roomPrivacy" value="Phòng kín" />
+                    <div>
+                      <strong>Phòng kín</strong>
+                      <p>Không gian riêng tư, khép kín hơn cho cuộc gặp gỡ.</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
               <!-- Thông báo khi chọn Phòng Thường -->
               <div class="info-note" id="normalRoomNote" hidden>
                 Với <strong>Phòng Thường</strong>, khoảng trống bối cảnh trên vé được để trống — bạn không cần nghĩ kịch bản hay điền gì thêm. Chỉ cần thả lỏng và bước vào cùng Luna.
@@ -609,6 +630,10 @@
                   <dd id="previewAwake">Tỉnh Thức 1 — Cùng nhau dệt mộng</dd>
                 </div>
                 <div>
+                  <dt>Hình thức phòng</dt>
+                  <dd id="previewPrivacy">Phòng công khai</dd>
+                </div>
+                <div>
                   <dt>Hình thức</dt>
                   <dd id="previewMode">Phòng Chuyện</dd>
                 </div>
@@ -675,6 +700,6 @@
 
   <script src="config.js?v=10"></script>
   <script src="data.js?v=4"></script>
-  <script src="app.js?v=65"></script>
+  <script src="app.js?v=66"></script>
 </body>
 </html>
