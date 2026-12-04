@@ -574,6 +574,8 @@
   function getFormValues() {
     const roomType = form.querySelector('input[name="roomType"]:checked')?.value || "Phòng Tỉnh Thức";
     const awakeMode = form.querySelector('input[name="awakeMode"]:checked')?.value || "";
+    const roomPrivacy =
+      form.querySelector('input[name="roomPrivacy"]:checked')?.value || "Phòng công khai";
     const conversationMode =
       form.querySelector('input[name="conversationMode"]:checked')?.value || "Phòng Chuyện";
     const language =
@@ -594,6 +596,7 @@
       timeInfo,
       roomType,
       awakeMode: roomType === "Phòng Tỉnh Thức" ? awakeMode : "",
+      roomPrivacy,
       dreamContext: dreamContextInput.value.trim(),
       conversationMode,
       language,
@@ -709,6 +712,11 @@
       document.getElementById("previewAwake").textContent = v.awakeMode;
     } else {
       previewAwakeRow.hidden = true;
+    }
+
+    const previewPrivacyEl = document.getElementById("previewPrivacy");
+    if (previewPrivacyEl) {
+      previewPrivacyEl.textContent = v.roomPrivacy;
     }
 
     document.getElementById("previewMode").textContent = v.conversationMode;
@@ -832,6 +840,7 @@
       durationLabel: values.timeInfo.label,
       roomType: values.roomType,
       awakeMode: values.awakeMode || "-",
+      roomPrivacy: values.roomPrivacy,
       conversationMode: values.conversationMode,
       language: values.language,
       hdaIntensity: values.hdaIntensity,
@@ -887,6 +896,7 @@
       ["Facebook", payload.facebookLink],
       ["Khung giờ", `${payload.startTime} ⟶ ${payload.endTime} (${payload.durationLabel})`],
       ["Cõi phòng", payload.awakeMode !== "-" ? `${payload.roomType} (${payload.awakeMode})` : payload.roomType],
+      ["Hình thức phòng", payload.roomPrivacy],
       ["Hình thức", payload.conversationMode],
       ["Ngôn ngữ", payload.language],
       ["Cường độ HĐA", payload.hdaIntensity],
