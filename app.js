@@ -1,3 +1,6 @@
+// Công tắc Giáng sinh: true = bật nhạc Last Christmas + cây thông/trang trí Noel theo mùa (01-27/12), false = tắt, quay về giao diện cũ và 2 bài hát thường.
+window.HUU_CHRISTMAS_ENABLED = false;
+
 (function () {
   const DATA = window.HUU_DATA;
   const CONFIG = window.HUU_CONFIG || {};
@@ -974,7 +977,7 @@
           if (p.type !== "literal") parts[p.type] = p.value;
         });
       const mmdd = `${parts.month}-${parts.day}`;
-      return mmdd >= "12-01" && mmdd <= "12-27";
+      return window.HUU_CHRISTMAS_ENABLED === true && mmdd >= "12-01" && mmdd <= "12-27";
     }
 
     const inNoel = isNoelSeasonVN();
@@ -1265,6 +1268,7 @@
 
 // --- Hiệu ứng tuyết rơi Giáng Sinh ---
 (function initNoelSnow() {
+  if (window.HUU_CHRISTMAS_ENABLED !== true) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
   }
@@ -1320,6 +1324,7 @@
 
 // --- Trang trí Giáng Sinh: Màn 1 tinh gọn (2026) + Màn 2 & Thẻ đơn sống động ---
 (function initAllNoelDecorations() {
+  if (window.HUU_CHRISTMAS_ENABLED !== true) return;
   function createRibbonSilkTreeHtml() {
     return `
     <div class="noel-divider-row">

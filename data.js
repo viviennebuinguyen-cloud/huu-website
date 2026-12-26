@@ -65,6 +65,13 @@ window.HUU_DATA = {
       tone: "Mặt hồ lấp lánh nắng chiều và những cánh bồ công anh bay. Nàng trong trẻo, tự do nhưng vương chút nhớ nhung hoài niệm.",
     },
     {
+      id: "su",
+      name: "Sử",
+      image: "assets/caras/su.svg",
+      quote: "Có những giấc mơ quá đỗi dịu dàng, chỉ mong bình minh đừng vội đánh thức.",
+      tone: "Hoa linh lan trắng, trang sách mở và ánh nắng sớm len qua rèm cửa, một giấc mơ dịu dàng đến mức chỉ mong bình minh đừng vội đánh thức.",
+    },
+    {
       id: "tuy",
       name: "Túy",
       image: "assets/caras/tuy.jpg",
