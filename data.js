@@ -5,6 +5,7 @@ window.HUU_DATA = {
   musicTracks: [
     "assets/audio/ambient-dream.aac",
     "assets/audio/song-2.mp3",
+    "assets/audio/too-sweet.mp3",
   ],
 
   Lunas: [
